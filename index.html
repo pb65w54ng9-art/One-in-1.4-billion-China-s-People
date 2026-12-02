@@ -12528,18 +12528,13 @@ function cnAttachBio(p){
   const sec=document.createElement('section');
   sec.className='cn-bio';
   sec.dataset.tier=String(p.tier);
-  sec.innerHTML='<div class="cn-bio-head"><b>小传</b><button type="button" class="cn-bio-toggle" aria-expanded="false">展开</button></div><p class="cn-bio-text"></p>';
+  sec.setAttribute('aria-label','人物小传');
+  /* v3.1：去掉展开按钮，直接显示全文（全库最长 42 字，实测 2 行） */
+  sec.innerHTML='<div class="cn-bio-head"><b>小传</b><i class="cn-bio-grade"></i></div><p class="cn-bio-text"></p>';
   sec.querySelector('.cn-bio-text').textContent=line;
+  sec.querySelector('.cn-bio-grade').textContent=RARITIES[p.tier].key;
   origin.insertAdjacentElement('afterend',sec);
-  const toggle=sec.querySelector('.cn-bio-toggle');
-  toggle.addEventListener('click',event=>{
-    event.stopPropagation();
-    const open=sec.classList.toggle('open');
-    toggle.setAttribute('aria-expanded',String(open));
-    toggle.textContent=open?'收起':'展开';
-    content.classList.toggle('cn-bio-expanded',open);
-  });
-  /* 加了 2 行字，重新算一次卡面字号，免得把天赋挤出去 */
+  /* 重新算一次卡面字号，免得把天赋挤出去 */
   try{fitCardText();}catch(e){}
 }
 const cnRenderPerson=renderPerson;
@@ -12555,12 +12550,11 @@ const CN_BIO_CSS=`
 .cn-bio[data-tier="4"]{box-shadow:inset 0 0 0 1px #221b2514,inset 2.5px 0 0 #ff3d7f}
 .cn-bio-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cn-bio-head b{font-size:clamp(7.4px,2.85cqi,9.5px);letter-spacing:.16em;color:#96672c;font-weight:750;line-height:1.15}
-.cn-bio-toggle{border:0;background:none;padding:0;font:inherit;font-size:clamp(7.4px,2.8cqi,9.5px);line-height:1.15;
-  letter-spacing:.06em;color:#8a7d92;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cn-bio-grade{font-style:normal;font-size:clamp(7.4px,2.8cqi,9.5px);font-weight:750;letter-spacing:.08em;color:#8a7d92;line-height:1.15}
+.cn-bio[data-tier="3"] .cn-bio-grade{color:#c26a00}
+.cn-bio[data-tier="4"] .cn-bio-grade{color:#e0007a}
 .cn-bio-text{margin:.35cqi 0 0;font-size:clamp(8.6px,3.25cqi,10.8px);line-height:1.42;color:#4a3f52;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.cn-bio.open .cn-bio-text{-webkit-line-clamp:unset;display:block;overflow:visible}
-.record-content.cn-bio-expanded{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 `;
 {
   const st=document.createElement('style');st.id='bioStyle';st.textContent=CN_BIO_CSS;document.head.appendChild(st);
@@ -12578,21 +12572,65 @@ function cnBatchCount(){
   return Math.min(CN_BATCH_CAP,have);
 }
 
-/* ---- 入口：卡包下方一枚胶囊按钮 ---- */
+/* ---- 入口：卡包下方一枚胶囊按钮 ----
+   注意：按钮只按"当前包种 + 库存"决定显隐，不看 opening/chestBusy/screen。
+   v3 里它把这几个条件也写进了显隐判断，首屏入场动画期间被调一次就藏起来，
+   动画结束后没有人再调，于是整屏看不到（v3.1 的 bug 修复点）。 */
 const batchWrap=document.createElement('div');
 batchWrap.className='batch-wrap';batchWrap.id='batchWrap';batchWrap.hidden=true;
 batchWrap.innerHTML='<button type="button" class="batch-btn" id="batchButton"></button>';
 stage.insertAdjacentElement('afterend',batchWrap);
 const batchButton=batchWrap.querySelector('#batchButton');
 
-function cnSyncBatch(){
-  const n=cnBatchCount();
-  if(n<2||opening||chestBusy||screen!=='home'){batchWrap.hidden=true;return;}
-  batchWrap.hidden=false;
-  batchButton.innerHTML='<b>连开 ×'+n+'</b><i>共 '+n*packCards(save.currentPack)+' 张</i>';
+function cnBatchLog(reason,data){
+  try{
+    const log=window.__cn&&window.__cn.batchLog;
+    if(!log)return;
+    log.push(Object.assign({r:reason,t:Date.now()},data));
+    if(log.length>200)log.shift();
+  }catch(e){}
 }
+
+function cnSyncBatch(reason){
+  reason=reason||'manual';
+  const allowed=cnBatchAllowed();
+  const have=allowed?Math.max(0,Number(save.packs[save.currentPack])||0):0;
+  const n=Math.min(CN_BATCH_CAP,have);
+  const busy=!!(opening||chestBusy);
+  if(!allowed||have<1){batchWrap.hidden=true;cnBatchLog(reason,{n,have,hidden:1,busy});return;}
+  batchWrap.hidden=false;
+  batchButton.disabled=n<2||busy;
+  batchButton.innerHTML=n>=2
+    ?'<b>连开 ×'+n+'</b><i>共 '+n*packCards(save.currentPack)+' 张</i>'
+    :'<b>连开 ×1</b><i>还需 1 包</i>';
+  cnBatchLog(reason,{n,have,hidden:0,busy,disabled:batchButton.disabled});
+}
+
+/* 只要库存/当前包变了就同步：读写存档、切包、领包、合成、回主页、窗口尺寸 */
 const cnRenderTray=renderTray;
-renderTray=function(){cnRenderTray();try{cnSyncBatch();}catch(e){}};
+renderTray=function(){cnRenderTray();try{cnSyncBatch('renderTray');}catch(e){}};
+const cnSyncCurrentPack=syncCurrentPack;
+syncCurrentPack=function(){const r=cnSyncCurrentPack.apply(this,arguments);try{cnSyncBatch('syncCurrentPack');}catch(e){}return r;};
+const cnPrepareNext=prepareNext;
+prepareNext=function(){const r=cnPrepareNext.apply(this,arguments);try{cnSyncBatch('prepareNext');}catch(e){}return r;};
+const cnShow=show;
+show=function(target){const r=cnShow.apply(this,arguments);if(target==='home'){try{cnSyncBatch('show-home');}catch(e){}}return r;};
+try{
+  byId('marketView').addEventListener('click',event=>{
+    if(!event.target.closest('[data-claim],[data-free],[data-base]'))return;
+    setTimeout(()=>{try{cnSyncBatch('market-claim');}catch(e){}},0);
+  });
+}catch(e){}
+try{
+  craftSection.addEventListener('click',event=>{
+    if(!event.target.closest('[data-craft]'))return;
+    setTimeout(()=>{try{cnSyncBatch('craft');}catch(e){}},0);
+  });
+}catch(e){}
+addEventListener('resize',()=>{try{cnSyncBatch('resize');}catch(e){}});
+addEventListener('orientationchange',()=>{try{cnSyncBatch('orientationchange');}catch(e){}});
+/* 首屏兜底：入场动画结束时再补两次，和任何"藏了没还"的路径说再见 */
+[0,600,1500,3000].forEach(ms=>setTimeout(()=>{try{cnSyncBatch('boot-'+ms);}catch(e){}},ms));
 
 function cnSyncLevel(){
   levelShown.lv=save.level.lv;
@@ -12716,9 +12754,6 @@ byId('resultBack').addEventListener('click',event=>{
   show('batch');
 },true);
 
-/* 撕包动画期间先把连开按钮收起来，避免误点 */
-pouch.addEventListener('pointerdown',()=>{batchWrap.hidden=true;},true);
-
 batchButton.addEventListener('click',()=>{
   if(opening||chestBusy||screen!=='home')return;
   const n=cnBatchCount();
@@ -12730,13 +12765,14 @@ batchButton.addEventListener('click',()=>{
 });
 
 const CN_BATCH_CSS=`
-.batch-wrap{display:flex;justify-content:center;padding:6px 0 2px}
+.batch-wrap{display:flex;justify-content:center;padding:6px 0 2px;flex:none}
 .batch-btn{display:inline-flex;align-items:baseline;gap:7px;padding:7px 16px;border:0;border-radius:999px;
   background:linear-gradient(180deg,#fffdf6,#f3ead9);box-shadow:inset 0 0 0 1px #d8c9ad,0 2px 0 #cbb99a,0 8px 14px -10px #2a1c1070;
   font:inherit;font-size:12px;font-weight:750;letter-spacing:.1em;color:#221b25;cursor:pointer}
 .batch-btn i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.04em;color:#8a7d92}
 .batch-btn:active{transform:translateY(1px)}
-.batch-btn[disabled]{opacity:.6}
+.batch-btn[disabled]{opacity:.5;cursor:default;box-shadow:inset 0 0 0 1px #d8c9ad,0 2px 0 #e3d8c4}
+@media (max-height:640px){.batch-wrap{padding:2px 0 0}.batch-btn{padding:5px 12px;font-size:11px}.batch-btn i{font-size:9px}}
 .batch{padding:0 16px 26px}
 .batch-head{display:flex;align-items:center;gap:12px;margin:8px 0 8px}
 .batch-head h2{margin:0;flex:1;font-size:20px;letter-spacing:.1em}
@@ -12765,6 +12801,201 @@ const CN_BATCH_CSS=`
 `;
 {
   const st=document.createElement('style');st.id='batchStyle';st.textContent=CN_BATCH_CSS;document.head.appendChild(st);
+}
+
+/* ================= v3.1：键盘操作 ================= */
+const CN_NAV_SEL='button:not([disabled]),[href],[data-person],[data-claim],[data-free],[data-base],[data-craft],[tabindex="0"]';
+const CN_DIR_KEYS={w:'up',a:'left',s:'down',d:'right',W:'up',A:'left',S:'down',D:'right',
+  ArrowUp:'up',ArrowLeft:'left',ArrowDown:'down',ArrowRight:'right'};
+
+function cnVisible(el){
+  if(!el||el.disabled)return false;
+  if(el.closest('[hidden]'))return false;
+  const r=el.getBoundingClientRect();
+  if(r.width<8||r.height<8)return false;
+  const s=getComputedStyle(el);
+  return s.visibility!=='hidden'&&s.display!=='none'&&Number(s.opacity)>0.05;
+}
+function cnCandidates(){
+  const dlg=document.getElementById('dialog');
+  const scope=(dlg&&dlg.open)?dlg:document;
+  /* 收藏心、语言、关于这类小图标不参与 WASD 导航（Tab 仍可到达） */
+  return [...scope.querySelectorAll(CN_NAV_SEL)].filter(el=>cnVisible(el)&&!el.closest('.favorite,.binder-favorite,.lang-button,.about-button'));
+}
+let cnRing=null;
+function cnSetRing(el){
+  if(cnRing===el)return;
+  if(cnRing)cnRing.classList.remove('kb-ring');
+  cnRing=el;
+  if(el)el.classList.add('kb-ring');
+}
+function cnFocus(el){
+  if(!el)return;
+  try{el.focus({preventScroll:true});}catch(e){try{el.focus();}catch(e2){}}
+  cnSetRing(el);
+  try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
+}
+function cnBox(el){const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+function cnCurrent(){
+  const a=document.activeElement;
+  if(a&&a!==document.body&&a.matches&&a.matches(CN_NAV_SEL)&&cnVisible(a))return a;
+  if(cnRing&&cnVisible(cnRing))return cnRing;
+  const all=cnCandidates();
+  if(!all.length)return null;
+  const cx=innerWidth/2,cy=innerHeight/2;
+  return all.map(el=>{const c=cnBox(el);return {el,d:(c.x-cx)*(c.x-cx)+(c.y-cy)*(c.y-cy)};})
+    .sort((p,q)=>p.d-q.d)[0].el;
+}
+function cnMove(dir){
+  const all=cnCandidates();
+  if(!all.length)return;
+  const cur=cnCurrent();
+  if(!cur){cnFocus(all[0]);return;}
+  const c=cnBox(cur);
+  const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[dir];
+  let best=null;
+  for(const el of all){
+    if(el===cur)continue;
+    const p=cnBox(el),dx=p.x-c.x,dy=p.y-c.y;
+    const proj=dx*v[0]+dy*v[1];
+    if(proj<6)continue;
+    const perp=Math.abs(dx*v[1]-dy*v[0]);
+    /* 小图标（收藏心、语言、关于）降权，主操作（卡片、主按钮、底栏）加权 */
+    const secondary=el.closest('.favorite,.binder-favorite,.lang-button,.about-button,.gift-button');
+    const main=el.matches('.binder-open,.primary,.claim,.batch-card,.entry,#pouch,.craft-row button');
+    const weight=secondary?2.1:(main?0.82:1);
+    const score=(proj+perp*2.2)*weight;
+    if(!best||score<best.score)best={el,score};
+  }
+  if(best)cnFocus(best.el);
+}
+function cnPrimary(){
+  if(typeof screen!=='undefined'&&screen==='home'){
+    const pouch=document.getElementById('pouch');
+    if(pouch){pouch.click();return true;}
+  }
+  const view=[...document.querySelectorAll('#frame > main > section')].filter(s=>!s.hidden)[0];
+  if(view){
+    const b=[...view.querySelectorAll('.primary,.claim')].find(cnVisible);
+    if(b){b.click();return true;}
+  }
+  const dock=[...document.querySelectorAll('.home-entries .entry')].find(cnVisible);
+  if(dock){dock.click();return true;}
+  return false;
+}
+function cnBack(){
+  const dlg=document.getElementById('dialog');
+  if(dlg&&dlg.open){try{dlg.close();}catch(e){}return true;}
+  if(typeof screen!=='undefined'&&screen==='result'){
+    const back=document.getElementById('resultBack');
+    if(back&&back.offsetParent){back.click();return true;}
+  }
+  if(typeof screen!=='undefined'&&screen!=='home'){
+    const home=document.getElementById('homeButton');
+    if(home){home.click();return true;}
+  }
+  return false;
+}
+function cnTyping(el){
+  if(!el)return false;
+  const t=el.tagName;
+  return t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||el.isContentEditable===true;
+}
+
+let cnHintShown=false;
+function cnHint(){
+  if(cnHintShown)return;
+  cnHintShown=true;
+  try{if(sessionStorage.getItem('cn-kbd-hint'))return;sessionStorage.setItem('cn-kbd-hint','1');}catch(e){}
+  const el=document.createElement('div');
+  el.className='cn-hint';el.id='cnHint';
+  el.textContent='WASD 移动 · Enter 确认 · Esc 返回 · 空格开包';
+  document.body.appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400);},2800);
+}
+
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.altKey||event.metaKey)return;
+  const active=document.activeElement;
+  if(cnTyping(active))return;
+  const dir=CN_DIR_KEYS[event.key];
+  if(dir){
+    event.preventDefault();
+    document.body.classList.add('kbd');
+    cnMove(dir);
+    cnHint();
+    return;
+  }
+  if(event.key==='Enter'){
+    const cur=active&&active.matches&&active.matches(CN_NAV_SEL)&&cnVisible(active)?active:null;
+    if(cur){
+      /* 原生 button/a 自己会响应 Enter，这里只补委派元素 */
+      if(!/^(BUTTON|A)$/i.test(cur.tagName)){event.preventDefault();cur.click();cnHint();}
+      return;
+    }
+    event.preventDefault();
+    cnPrimary();
+    cnHint();
+    return;
+  }
+  if(event.key===' '||event.code==='Space'){
+    if(active&&/^(BUTTON|A)$/i.test(active.tagName)&&cnVisible(active))return; /* 保留原生空格 */
+    event.preventDefault();
+    if(typeof screen!=='undefined'&&screen==='home'){
+      const pouch=document.getElementById('pouch');
+      if(pouch)pouch.click();
+    }else if(typeof screen!=='undefined'&&screen==='result'){
+      const cta=document.querySelector('.cta-row .primary');
+      if(cta&&cta.offsetParent)cta.click();else cnPrimary();
+    }else cnPrimary();
+    cnHint();
+    return;
+  }
+  if(event.key==='Escape'){
+    if(cnBack()){event.preventDefault();cnSetRing(null);}
+  }
+},false);
+
+/* 关于弹窗补一张键位表 */
+const cnShowAbout=showAbout;
+showAbout=function(){
+  cnShowAbout.apply(this,arguments);
+  try{
+    const body=byId('dialogBody');
+    if(!body||body.querySelector('.cn-keys'))return;
+    const sec=document.createElement('div');
+    sec.className='cn-keys';
+    sec.innerHTML='<h3>键盘操作</h3><dl>'+
+      '<div><dt>W A S D / 方向键</dt><dd>在按钮、卡包、报价、卡片之间移动</dd></div>'+
+      '<div><dt>Enter</dt><dd>确认当前焦点</dd></div>'+
+      '<div><dt>Esc</dt><dd>关弹窗 / 返回上一层</dd></div>'+
+      '<div><dt>空格</dt><dd>主页撕包，详情页下一张</dd></div>'+
+      '<div><dt>Tab</dt><dd>按浏览器默认顺序切换焦点</dd></div>'+
+      '</dl>';
+    body.appendChild(sec);
+  }catch(e){}
+};
+
+/* 鼠标一动就退出键盘模式，免得焦点环留在屏幕上 */
+document.addEventListener('pointerdown',()=>{cnSetRing(null);},true);
+
+const CN_KEYS_CSS=`
+.kb-ring{outline:2px solid #c9a227!important;outline-offset:3px!important;border-radius:14px;
+  box-shadow:0 0 0 6px #c9a2272e!important}
+.cn-hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;
+  padding:9px 15px;border-radius:999px;background:#221b25ee;color:#f6efdf;
+  font-size:12px;letter-spacing:.06em;line-height:1;white-space:nowrap;
+  box-shadow:0 10px 22px -10px #000a;transition:opacity .35s,transform .35s}
+.cn-hint.out{opacity:0;transform:translateX(-50%) translateY(6px)}
+.cn-keys{margin:16px 0 2px;padding-top:12px;border-top:1px solid #221b2518}
+.cn-keys h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:#96672c}
+.cn-keys dl{margin:0;display:grid;gap:6px}
+.cn-keys dl>div{display:flex;gap:10px;font-size:11.5px;line-height:1.5;color:#4a3f52}
+.cn-keys dt{flex:none;min-width:104px;font-weight:750;color:#221b25;letter-spacing:.02em}
+.cn-keys dd{margin:0;color:#7d7282}
+`;
+{
+  const st=document.createElement('style');st.id='keysStyle';st.textContent=CN_KEYS_CSS;document.head.appendChild(st);
 }
 
 document.body.dataset.screen??=screen;

@@ -1,251 +1,173 @@
-# v3 执行计划：一键连开 + SSR+ 小传
+# v3.1 执行计划：修连开入口、去展开按钮、补 PC 操作
 
-> 起点：`E:\AI产出\十四亿分之一-v2`（v2 已交付）
-> 产物：`E:\AI产出\十四亿分之一-v3`（独立目录，v2 原样保留）
-> 原则：仍然只往母版末尾注入补丁，引擎、稀有度阈值、卡面版式一行不改；**不新增存档字段**，v2 存档可直接续玩。
+> 起点：`E:\AI产出\十四亿分之一-v3`（v3 已交付）
+> 产物：`E:\AI产出\十四亿分之一-v3.1`（独立目录，v1/v2/v3 原样保留）
+> 原则：继续只在母版末尾注入补丁；不新增存档字段；v3 存档可直接续玩。
 
 ---
 
-## 0. 你已确认的四个口径
+## 0. 你已确认的口径
 
 | 项 | 结论 |
 | --- | --- |
-| 连开门槛 | **不足 10 个按实际数量开**（≥2 即可，按钮显示「连开 ×N」） |
-| 简介位置 | **牌面内嵌折叠条**（默认 2 行，点一下就地展开） |
-| 文案覆盖 | **481 位 SSR+ 全部手写一句话**（UR 46 + SSR 435） |
-| 结果呈现 | **一屏汇总墙 + 可点开单卡**（点开即带小传的详情页） |
+| 十连 bug | **首屏就看不到按钮**（不是点开空白，也不是撕包后消失） |
+| 小传 | **删掉「展开」按钮，直接显示全文** |
+| PC 操作 | **WASD/方向键空间导航 + Enter 确认 + Esc 返回 + 空格撕包** |
 
 ---
 
-## 1. 调研结论（计划的事实依据）
+## 1. 现状勘察（决定怎么修）
 
-### 1.1 开包链路
+### 1.1 连开按钮为什么"首屏看不到"
 
-```
-pouch.click → autoTear() → finishPack() → renderPerson(person,'home',true)
-                ↑ 预抽       ↑ 结算          ↑ 逐张翻（revealQueue）
-createPending()  ── 提前抽好当前这一包 ──→ save.pending{cards,queue,pack,rest}
-```
+我把 v3 在 **430×900 / 480×960 / 480×700 / 480×520 / 480×400 / 1024×650 / 1280×600 / 1280×800 / 1440×900** 九种窗口下逐帧量过：`#batchWrap` 都 `hidden=false`、`inView=true`、`visibility=visible`。也就是说**在无头浏览器里它一直在**，所以不是布局把它挤出去了，而是**同步时机**的问题：
 
-- 包库存：`save.packs[key]`（值 = 该包种个数），`BASE_START = 10`，市场每次领取 +1，齐心可 +5，基础包每 5 分钟 +5。
-- `finishPack()` 做的事（连开必须原样复刻）：`collectCard` × N、`save.draws++`、`pityAfterPack(people)`、`addCharge(tiers)`、`trophyOnPack(packKey, people)`、`save.packs[packKey]--`。
-- 单包张数：`packCards(key)` → 普通 3/5、蓝 3、超大稀有 10、其余 1。
+现在的显隐只由 `renderTray()` 一个入口驱动：
 
-### 1.2 卡面
-
-`renderPerson(p, source, animate)` 用模板字符串拼 `card.innerHTML`，插入位置明确：
-`.origin`（籍贯/生卒/性别/身份）→ `.life` → 寿命条 → `.wish` → 雷达 → 天赋。
-小传插在 `.origin` 之后、`.life` 之前，是信息动线上最自然的位置。
-
-### 1.3 人物对象
-
-`person` 字段：`id,name,birth,month,maxAge,life,place,female,historical,nation,era,age,role,wish,attributes,tags,score,tier,art`。
-- `person.historical?.qid` 可取到 QID（源码里就在用 `historical.qid`）。
-- **重名确实存在**（如「王皓」两位），所以小传必须按 **qid** 索引，不能按姓名。
-
-### 1.4 简介数据来源（关键约束）
-
-- `zh.wikipedia.org` 在当前网络下**被代理拦截**（urllib / WebFetch 都 502），无法批量抓维基摘要。
-- `www.wikidata.org` **可用**，`wbgetentities` 能取中文 `descriptions`（如「中华人民共和国国务院总理」「春秋时期齐国政治家」），批量 50 个/请求。
-- 项目内已有 `data/positions.json`（1 279 人的历任职务，来自 P39）、`data/people.json`（含 `occ_labels`、`merit`、`sitelinks`）。
-
-**结论**：小传 = 我手写的一句话（481 条）+ 维基数据中文描述/职衔做交叉校验与兜底，全程离线内联进 HTML，运行时不联网。
-
-### 1.5 现成资产
-
-`build.py` 的三段补丁（`PACK_JS` / `ART_JS` / `CRAFT_JS`）、`tools/` 下的审计与截图脚本、v2 的 `notes/` 与打包 spec，全部直接复用。
-
----
-
-## 2. 改动一：一键连开
-
-### 2.1 规则
-
-- **连开 = 同一种包连开 `n = min(10, 库存)` 个**，`n ≥ 2` 才可点。
-- 产出 = `n × packCards(kind)` 张（基础包 3 张 → 最多 30 张；超大稀有包 10 张 → 最多 100 张）。
-- 结算口径与单包**完全一致**：每张都走 `collectCard`（去重、愿望、剧情队列），每包都推进一次保底与等级充能。
-- 概率不变：连开只是把 `drawFromPack` 调 n 次，不引入新权重。
-
-### 2.2 入口
-
-- 主页卡包正下方（`×N` 计数旁边）加 `#batchButton`：`连开 ×N`，`N = min(10, 库存)`。
-- 库存 < 2 → 按钮不渲染（不是灰显，避免占位）。
-- 包种是 `past`（前世回忆）或 `namesake`（同名之缘）→ 不渲染（这两个包依赖玩家输入姓名，天然不能连开）。
-- 托盘里的其它包种不加入口（保持底栏与托盘干净）；切到某个包种后，按钮自动跟着 `save.currentPack` 变。
-
-### 2.3 结算函数 `cnBatchOpen(n)`
-
-```
-1. if (pending || save.pending) parkPending()      // 半个包先寄存，避免状态互相覆盖
-2. const packKey = save.currentPack, kind = packKind(packKey)
-3. for i in 1..n:
-     const first = drawFromPack(packKey)            // 第一张
-     其余 packCards-1 张走 drawFromPack（沿用 drawPackRest 的等价逻辑，但不写 pending）
-     collectCard(每张) + advancePackPity(每张)
-4. save.draws += n
-5. pityAfterPack(全部卡)  // 一次，按最高档位
-6. addCharge(全部档位, {fast:true})
-7. trophyOnPack(packKey, 全部卡)
-8. save.packs[packKey] -= n；若归零 → currentPack = ownedPacks()[0] ?? 'base:1'
-9. storeSave()；切到 #batchView
-```
-
-- **快速结算**：母版的 `addCharge` 是逐格排队动画，50 张卡会把等级条堵死十几秒。这里传入 `fast` 分支——数值直接落位、格子直接染色，只留一次 `sfx('levelUp')`。
-- **异常安全**：整个结算包在 `try/finally` 里，`save.packs` 的扣减放在抽卡成功之后；中途抛错则把已抽到的卡照常入库、不扣没抽的包。
-
-### 2.4 结果墙 `#batchView`
-
-新增一个 section（与 `#craftView` 同级，纸色主题、圆角卡片、金线分隔，复用现有 CSS 变量）：
-
-```
-┌───────────────────────────────┐
-│ 连开 · 基础包 ×10              │
-│ 共 30 张 · 新收 12 张 · 最高 UR │
-├───────────────────────────────┤
-│ [卡][卡][卡][卡][卡]           │  ← 按档位降序，同档按分数降序
-│ [卡][卡][卡][卡][卡]           │     稀有卡置顶，一眼看到最好的
-│ ...                           │
-├───────────────────────────────┤
-│        [ 收下，回主页 ]        │
-└───────────────────────────────┘
-```
-
-- 每格：`binder-card` 同款框（档位描边）+ 小头像 canvas（96×50）+ 姓名 + 档位徽记。
-- **懒渲染**：`IntersectionObserver` 只给进入视口的格子画 canvas，100 张也不卡。
-- 点任意一格 → `renderPerson(p,'batch')`，复用现有详情页（含新加的小传），返回键回结果墙。
-- 顶部汇总：`连开 n 包 / 共 M 张 / 新收 K 张 / 最高档位`（新收 = 这批里 `save.keys` 之前没有的）。
-- 过场：0.45 秒「一叠卡弹开」的 CSS 动画（`stage` 复用 `pack3d` 的阴影与光效），可点击跳过。
-
-### 2.5 边界
-
-| 情况 | 处理 |
-| --- | --- |
-| 库存 0 / 1 | 不渲染按钮 |
-| 连开时 `save.pending` 里有半个包 | 先 `parkPending()` 存进 `save.parked`，回主页可继续 |
-| 连开抽到重复卡 | `collectCard` 天然去重，`keys` 不重复；结果墙仍显示（标注「已有」） |
-| 连开触发升级/奖杯 | 快速结算 + 一次性横幅，不逐条排队 |
-| 连开中切页/刷新 | 结算在同步代码里完成并 `storeSave()`，不含异步等待 |
-
----
-
-## 3. 改动二：SSR+ 小传
-
-### 3.1 数据文件 `data/bios.json`
-
-```json
-{
-  "Q16628": {"line": "春秋时期政治家，辅佐齐桓公改革内政、尊王攘夷，使齐国成为春秋首霸。", "src": "hand"},
-  "...":   {"line": "……", "src": "hand|auto"}
+```js
+const cnRenderTray = renderTray;
+renderTray = function(){ cnRenderTray(); try{cnSyncBatch();}catch(e){} };
+function cnSyncBatch(){
+  const n = cnBatchCount();
+  if(n<2 || opening || chestBusy || screen!=='home'){ batchWrap.hidden = true; return; }
+  ...
 }
 ```
 
-- 键是 **QID**（不是姓名，重名必须区分）。
-- `line`：20–45 字一句话，写"他是谁、做了什么、为什么值得记住"，不写生卒年（牌面已有）、不用"他/她"开头。
-- 覆盖：**481 条全部手写**（UR 46 先写，SSR 435 分 7 批），`src` 全为 `hand`；仅当某人实在无公认事迹时才落 `auto`（用维基描述拼装），并在 review 表里标出来。
+而 `cnSyncBatch()` 里有三个"早退"条件。真实浏览器首屏的时序是：初始化 → **卡包入场动画（`opening=true`）** → `renderTray()` 恰好在这个窗口里被调用一次 → 条件命中 → 按钮被隐藏；动画结束后**没有人再调一次** `cnSyncBatch()`，于是整屏再也看不到它（切页/领包才会重新触发 `renderTray`）。无头浏览器里动画被压缩，这一刻的时序错开了，所以复现不出来。
 
-**撰写流程**
+再加上撕包时我加的 `pouch.pointerdown → batchWrap.hidden=true`，只要有一次没等到后续 `renderTray`，按钮就会一直藏着。
 
-1. `tools/bios_export.py`：从 `people.json` + `positions.json` + 维基数据描述，导出 `data/bios_todo.csv`（qid/姓名/朝代/籍贯/身份/职衔/描述/是否 UR），按名气位次排序。
-2. 分批撰写，每批 60–70 条，直接写进 `data/bios.json`（不覆盖已有条目）。
-3. `tools/bios_check.py` 自动校验：
-   - 覆盖率必须是 481/481；
-   - 长度 15–60 字；
-   - **朝代词冲突**：文案里出现「唐」而 `era` 是清代 → 报错；
-   - **籍贯冲突**：出现「湖南」而 `place` 是湖北省 → 报错；
-   - 同一句被复用给两个人 → 报错；
-   - 出现生卒年数字 → 提示（牌面已有，避免写错年份）。
-4. 产出 `notes/bios-review.csv`（qid/姓名/朝代/籍贯/身份/文案），供你逐条复核；我再抽 30 条人工核对。
+**结论：不是"画不出来"，是"被藏起来后没人再把它放出来"。**
 
-### 3.2 构建注入
+### 1.2 小传去掉按钮的空间成本
 
-- `build.py` 读 `data/bios.json`，序列化成 `const CN_BIOS={...}`，与 `PACK_JS` 一起注入（约 481 × 90 字 ≈ 45 KB，压缩后可忽略）。
-- 运行时取用：`cnBioOf(p) = CN_BIOS[p.historical?.qid] || null`。
-- 兜底：`p.tier>=3` 但不是历史人物（普通人也有极小概率升到 SSR）→ 用模板「`{era}{place}人，{role}`」生成一句，保证界面不缺内容。
+测了三种宽度（430 / 390 / 375）× UR 与 SSR 各一张，取最长的一条（毛泽东 42 字，全库最长）：
 
-### 3.3 牌面 UI
+| 宽度 | 有按钮 | 去按钮 + 全文不截断 |
+| --- | --- | --- |
+| 430 | 2 行、scale 0.66、溢出 0 | **2 行、scale 0.66、溢出 0** |
+| 390 | 同上 | 同上 |
+| 375 | 同上 | 同上 |
 
-插在 `renderPerson()` 的 `.origin` 之后：
+全库小传长度：中位 25 字、p90 32 字、**最长 42 字**，在当前字号下最多 2 行。所以"直接显示全文"**不增加任何高度**，去掉按钮是零成本。
 
-```html
-<section class="cn-bio" data-bio>
-  <div class="cn-bio-head"><b>小传</b><button class="cn-bio-toggle">展开</button></div>
-  <p class="cn-bio-text">春秋时期政治家，辅佐齐桓公改革内政、尊王攘夷……</p>
-</section>
-```
+### 1.3 PC 端现状
 
-- 默认 `-webkit-line-clamp: 2`，展开后显示全文（`aria-expanded` + 高度过渡 0.2s）。
-- 只在 `tier>=3` 时出现；`source==='binder'` 的详情页也出现，图鉴网格不出。
-- 样式复用卡面变量：纸色底、1px 内描边、`font-size: clamp(...)`；UR/SSR 用各自档位色做左侧 2px 竖条，与卡框呼应。
-- 与 `fitCardText()` 的兼容：小传容器固定最大高度（折叠 2 行 / 展开 6 行），不参与整体缩放计算，避免把雷达图挤变形。
-
-### 3.4 存档
-
-无新增字段，纯展示。v2 存档可直接载入。
+- 全站只有一处键盘处理：`keydown` 里判断 `Tab` 给 `body` 加 `kbd` 类（键盘模式样式），**没有任何方向键 / Enter / Esc 逻辑**。
+- 焦点顺序依赖浏览器默认 Tab 序；卡包是 `<button>`、市场报价/图鉴卡片是委派点击（`[data-claim]` / `[data-person]`），`Enter` 在原生按钮上可用，但在委派元素上不会触发。
 
 ---
 
-## 4. 验证清单
+## 2. 改动一：连开入口（修 bug + 常驻化）
+
+### 2.1 三重保险
+
+1. **常驻**：按钮不因数量不足而消失，改为禁用态——
+   - 库存 ≥2：`连开 ×n · 共 m 张`（可点）
+   - 库存 =1：`连开 ×1`（禁用，副标题「还需 1 包」）
+   - 库存 =0：整枚按钮隐藏（真的没包可开）
+   - `past` / `namesake` 包种：仍然隐藏（要先输姓名）
+2. **全事件同步**：所有会改变「当前包 / 库存 / 屏幕」的路径都补一次 `cnSyncBatch()`：
+   - 包装 `show(target)`：`target==='home'` 时下一帧同步
+   - `prepareNext()`（返回主页）、`finishPack()` 的收尾 `setTimeout`
+   - `renderTray`（已有）、`renderMarket` 领取后、齐心合成产出包后、`syncCurrentPack()`
+   - `resize` / `orientationchange`
+   - 首屏兜底：`DOMContentLoaded + 600ms + 1500ms` 各同步一次（覆盖入场动画结束的那一刻）
+3. **不再"藏了不还"**：删掉 `pointerdown → hidden=true` 的粗暴写法，改成只加一个 `tearing` 类做透明度过渡，动画结束由 `show('home')` 同步恢复。
+
+### 2.2 防裁切
+
+`#batchWrap` 加 `flex:none`，并给 `.home` 的纵向空间加一条 `@media (max-height:640px)` 规则：按钮高度压到 30px、字号 11px，保证矮窗口（≤520px 高）里也在首屏内。验收时按 1.1 的九种窗口逐个截图 + 断言 `inView && rect.height>0`。
+
+### 2.3 自检埋点（只在调试构建）
+
+`CN_DEBUG=1` 时，每次 `cnSyncBatch` 把 `{reason, n, screen, opening, chestBusy, hidden}` 写进 `window.__cn.batchLog`（环形 200 条）。回归脚本直接读它，能证明"首屏那一刻到底是哪个条件把它藏了"。
+
+---
+
+## 3. 改动二：小传去掉展开按钮
+
+### 3.1 改法
+
+- 删掉 `.cn-bio-toggle` 按钮、`.open` 状态、`.record-content.cn-bio-expanded` 滚动逻辑。
+- 正文不再 `-webkit-line-clamp:2`，改为 `clamp:3` 作为兜底（全库最长 42 字只占 2 行，留一行余量给以后新增文案）。
+- 保留「小传」小标题与左侧档位色竖条；标题右侧改为显示**字数外的静态信息**：`SSR` / `UR` 徽记（可留空）。
+- 交互归零：不点击、不展开、不可聚焦，读屏时作为一个 `<section aria-label="人物小传">` 的静态段落。
+
+### 3.2 连带
+
+- `cnShowCard`（合成结果弹窗）里的小传本来就没有按钮，保持不变。
+- 键盘导航的候选元素里**不要**包含小传块（它不再是交互元素）。
+
+---
+
+## 4. 改动三：PC 端操作
+
+### 4.1 键位
+
+| 键 | 行为 |
+| --- | --- |
+| `W` `A` `S` `D` / `↑` `←` `↓` `→` | 在当前屏幕内按几何方向移动焦点（空间导航） |
+| `Enter` | 确认：点击当前焦点元素；无焦点时点当前屏的主按钮 |
+| `Esc` | 逐层返回：先关弹窗 → 详情回上一屏（开包/连开/图鉴）→ 其它页回主页 |
+| `Space` | 主页＝撕包；详情页＝下一张；其它＝同 Enter |
+| `Tab` / `Shift+Tab` | 保留原生焦点序（不拦截） |
+
+### 4.2 空间导航算法（`cnSpatialNav`）
+
+1. 候选集合 = 当前可见容器里的 `button:not([disabled])`、`[data-claim]`、`[data-free]`、`[data-base]`、`[data-person]`、`[data-craft]`、`.batch-card`，过滤掉 `rect` 为 0 或不可见的；
+2. 当前焦点取 `document.activeElement`（若不在候选里，取离屏幕中心最近的）；
+3. 方向键 → 在该方向的半平面里（投影 > 4px）算 `score = 主距离 + 2×垂直偏移`，取最小者；
+4. `focus({preventScroll:true})` + `scrollIntoView({block:'nearest'})`；
+5. 焦点样式：`body.kbd` 模式下统一画 2px 金边 + 4px 外发光（复用现有 `kbd` 类，不新增主题）。
+
+### 4.3 边界
+
+- 输入框（礼物码 / 前世姓名）里：不拦截任何键（`tagName` 判断 + `isContentEditable`）。
+- 弹窗打开时：候选集合只取弹窗内元素；`Esc` 先关弹窗。
+- 撕包动画中：忽略方向键与 Enter（避免和拖拽冲突）。
+- 首次按下任意导航键：右下角弹一条 2 秒提示「WASD 移动 · Enter 确认 · Esc 返回」，只出现一次（记在 `sessionStorage`，不写存档）。
+
+---
+
+## 5. 验证清单
 
 | 项 | 方法 | 通过标准 |
 | --- | --- | --- |
-| 连开结算 | `tools/batch_test.js`：造 10 / 5 / 1 个包三态，各点一次 | 三态分别开出 10/5 个包的量；`packs` 扣减正确；`keys` 去重；等级与奖杯只结算一次 |
-| 连开概率不变 | 连开前后各 1 000 次单包抽样（`audit_packs.js`） | 档位分布差值 ≤ 3σ |
-| 结果墙 | 截图 + 点开第 1 张、最后 1 张、UR 卡 | 排序正确（UR 在最前）、详情页可返回、100 张不卡顿（首屏 < 1.5s） |
-| 小传覆盖 | `bios_check.py` | 481/481，冲突 0 |
-| 小传渲染 | 抽 UR/SSR/普通卡各 5 张截图 | 折叠 2 行、展开 4–6 行、不遮挡雷达与天赋 |
-| 存档兼容 | 用 v2 存档（含 300+ 卡、`merged`）直接载入 | 无报错、图鉴/奖杯/齐心数据完整 |
-| 回归 | `audit_packs.js` / `audit_shelf.js` / `craft_test.js` / `smoke_v2.js` / `open_pack.js` | 全部通过，`pageerror` 为 0 |
+| 首屏按钮 | 九种窗口（430×900 … 1440×900，含 480×400）首屏截图 + `inView` 断言 | 全部可见、可点、高 ≥30px |
+| 常驻三态 | 库存 0 / 1 / 2 / 10 | 0 隐藏；1 禁用「还需 1 包」；2、10 可点且数字正确 |
+| 同步路径 | 撕包→返回、市场领取、齐心合成出包、切包、resize | 每种路径后按钮状态都正确（读 `__cn.batchLog`） |
+| 小传 | 随机 50 条渲染，量 `overflow` 与行数 | 全部 ≤3 行、`scrollHeight-clientHeight ≤ 0`、无按钮元素 |
+| 键盘 | 脚本逐步发键：home→市场→齐心→图鉴→奖杯→详情→连开墙 | 每一步焦点存在且方向正确；Enter 能触发；Esc 逐层退回 |
+| 回归 | `batch_test*.js` / `compat_test.js` / `craft_test.js` / `smoke_v2.js` / `audit_packs` N=1000 | 全通过、`pageerror` 0、概率 ≤3σ |
+| 存档 | v3 存档直接载入 v3.1 | 卡/包/等级/齐心数据完整 |
 
 ---
 
-## 5. 交付物
+## 6. 交付
 
 ```
-E:\AI产出\十四亿分之一-v3\
-├── 十四亿分之一-v3.exe      # 单文件，APP_NAME=OneIn1.4B-v3，存档与 v1/v2 互不影响
-├── index.html               # 约 8.0 MB（+45 KB 小传）
-├── data/bios.json           # 481 条小传（qid 索引）
-├── notes/v3-changes.md      # 两项改动的实现说明
-├── notes/bios-review.csv    # 小传逐条复核表
-├── notes/regression.md      # 追加 v3 段（连开前后概率、连开结算用例）
-├── build/*.png              # 连开结果墙、SSR 折叠/展开、UR 详情
-└── README.md                # 增补「连开」「小传」两节
+E:\AI产出\十四亿分之一-v3.1\
+├── 十四亿分之一-v3.1.exe     # APP_NAME=OneIn1.4B-v3.1，与 v1/v2/v3 存档互不影响
+├── index.html                # 正式构建（无调试钩子）
+├── build/*.png               # 首屏九窗口、按钮三态、小传全文、键盘焦点
+├── notes/v3.1-changes.md     # 三项改动的实现与验证
+└── README.md                 # 增补「PC 操作」与版本说明
 ```
 
 ---
 
-## 6. 风险与对策
-
-| 风险 | 影响 | 对策 |
-| --- | --- | --- |
-| 100 张卡的 canvas 渲染 | 低端机卡顿 | `IntersectionObserver` 懒渲染 + 小尺寸画布（96×50） |
-| 50 张卡的等级充能 | 等级条排队十几秒 | `addCharge(..., {fast:true})` 直接落位 |
-| 481 条文案事实错误 | 可信度 | 只写公认事迹；朝代词/籍贯自动校验；CSV 复核 + 30 条抽检 |
-| 小传撑爆卡面 | 版面错乱 | 固定折叠高度、不参与 `fitCardText` 缩放；移动端窄屏单独截图验收 |
-| 连开绕过撕包仪式感 | 手感 | 0.45s 叠卡弹开过场 + 结果墙稀有卡置顶的"开箱快感" |
-| pending/parked 状态冲突 | 卡包丢失 | 连开前先 `parkPending()`，并写进回归用例 |
-
----
-
-## 7. 分步执行顺序（每步可单独验收）
+## 7. 分步执行（每步可单独验收）
 
 | 步骤 | 内容 | 验收 |
 | --- | --- | --- |
-| S0 | 复制 v2 → v3，基线构建 + 冒烟 | v3 能开、截图与 v2 一致 |
-| S1 | 导出 481 人清单 + 维基描述 + 职衔 → `bios_todo.csv` | 人数、档位、字段齐全 |
-| S2 | 分批撰写 481 条 → `bios.json` | 覆盖率 100% |
-| S3 | `bios_check.py` + review CSV + 抽检修正 | 冲突 0 |
-| S4 | 注入 `CN_BIOS` + `renderPerson` 折叠条 + CSS | SSR/UR 各 5 张截图通过 |
-| S5 | `cnBatchOpen()` 结算 + 入口按钮 + 三态边界 | 10/5/1 三态数据正确 |
-| S6 | `#batchView` 结果墙 + 点开详情 + 过场 | 排序、懒渲染、返回链路通过 |
-| S7 | 全量回归（概率/存档/齐心/开包） | 全部通过，0 报错 |
-| S8 | 打包 exe + README + `notes/v3-changes.md` + 验收截图 | 交付清单齐全 |
+| S0 | 复制 v3 → v3.1，基线构建 + 冒烟 | 与 v3 行为一致 |
+| S1 | 连开入口：常驻三态 + 全事件同步 + 防裁切 + `batchLog` 埋点 | 九窗口首屏可见、三态正确 |
+| S2 | 小传去按钮、全文显示、clamp 3 兜底 | 50 条渲染无截断、无按钮 |
+| S3 | 空间导航 + Enter/Esc/Space + 焦点样式 | 六个界面键盘可完整走通 |
+| S4 | 键位提示与输入框/弹窗边界 | 输入框不被劫持、提示只出一次 |
+| S5 | 全量回归（见第 5 节） | 全绿、0 报错 |
+| S6 | 打包 exe + 文档 + 验收截图 | 交付清单齐全 |
 
-> 若 S2 的文案工作量需要分批推进，我会先把 S4–S7 的代码路径用 `auto` 兜底文案跑通，再逐批替换成手写文案——**代码与文案解耦**，任何一批没写完都不影响功能验证。
-
----
-
-## 8. 需要你知道的两个取舍
-
-1. **连开不做"跨包种十连"**：入口跟随 `save.currentPack`，一次只开一种包。这样"相同卡包"的语义最干净，也不会出现"结果墙里混了三种包"。
-2. **小传不写生卒与年份**：牌面已有生卒，重复容易写错；文案只保留"身份 + 成就 + 一句定性"，控制在 45 字内，折叠态刚好两行。
+> 每步做完我会给一条可复现的命令和对应截图/数据，确认后再进下一步。
