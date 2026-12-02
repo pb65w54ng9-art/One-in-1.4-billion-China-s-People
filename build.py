@@ -480,7 +480,7 @@ function cnShowCard(p,cost){
       <span class="thumb"><canvas width="336" height="176" aria-hidden="true"></canvas></span>
       <span class="binder-meta"><strong>${safe(nameOf(p))}</strong><small>${safe(p.place)} · ${Math.floor(p.age/12)||p.age}${p.age>=12?'岁':'个月'}</small></span>
       <div class="portrait-meta binder-portrait-meta">${serial(p)}${cardGrade(p,personKey(p))}</div>
-    </article></div>
+    </article>${p.tier>=3?`<p class="craft-bio"><b>小传</b>${safe(cnBioLine(p))}</p>`:''}</div>
     <div class="share-actions"><button type="button" class="claim" data-goto="binder">去图鉴看看</button></div>`);
   const cv=byId('dialogBody').querySelector('canvas');
   if(cv)portrait(cv,p);
@@ -514,6 +514,8 @@ const CN_CRAFT_CSS=`
 .craft-none{display:block;padding:22px 4px;text-align:center;font-size:12.5px;line-height:1.7;color:#7d7282}
 .craft-result{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0 10px}
 .craft-result .binder-card{width:196px}
+.craft-bio{margin:0;max-width:260px;font-size:11.5px;line-height:1.55;color:#4a3f52;text-align:center}
+.craft-bio b{display:block;font-size:9.5px;letter-spacing:.16em;color:#96672c;margin-bottom:2px}
 `;
 {
   const st=document.createElement('style');st.id='craftStyle';st.textContent=CN_CRAFT_CSS;document.head.appendChild(st);
@@ -593,6 +595,290 @@ trophyStats=function(){
   try{return cnTrophyStats();}finally{save.keys=keys;}
 };
 """
+
+# 四、SSR+ 小传（牌面折叠条）
+#    文案在构建期从 data/bios.json 内联进来，运行时不联网；键是 QID，
+#    缺 QID 的四位母版人物用 "n:姓名" 作键。
+BIO_JS_TPL = r"""
+/* ================= v3：SSR+ 小传 ================= */
+const CN_BIOS=__BIOS__;
+function cnBioLine(p){
+  if(!p||p.tier<3)return '';
+  const q=p.historical&&p.historical.qid;
+  const hit=q?CN_BIOS[q]:null;
+  if(hit)return hit;
+  /* 普通人极小概率升到 SSR：用结构化事实兜一句，界面不留空 */
+  const era=p.era||'',place=p.place||'',role=p.role||'';
+  return (era?era:'')+(place?place+'人':'')+(role?'，'+role:'')+'。';
+}
+function cnAttachBio(p){
+  if(!p||p.tier<3)return;
+  const line=cnBioLine(p);
+  if(!line)return;
+  const content=card&&card.querySelector('.record-content');
+  const origin=content&&content.querySelector('.origin');
+  if(!origin)return;
+  const sec=document.createElement('section');
+  sec.className='cn-bio';
+  sec.dataset.tier=String(p.tier);
+  sec.innerHTML='<div class="cn-bio-head"><b>小传</b><button type="button" class="cn-bio-toggle" aria-expanded="false">展开</button></div><p class="cn-bio-text"></p>';
+  sec.querySelector('.cn-bio-text').textContent=line;
+  origin.insertAdjacentElement('afterend',sec);
+  const toggle=sec.querySelector('.cn-bio-toggle');
+  toggle.addEventListener('click',event=>{
+    event.stopPropagation();
+    const open=sec.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'收起':'展开';
+    content.classList.toggle('cn-bio-expanded',open);
+  });
+  /* 加了 2 行字，重新算一次卡面字号，免得把天赋挤出去 */
+  try{fitCardText();}catch(e){}
+}
+const cnRenderPerson=renderPerson;
+renderPerson=function(p,source,animate){
+  cnRenderPerson(p,source,animate);
+  try{cnAttachBio(p);}catch(e){console.warn('bio attach interrupted',e);}
+};
+
+const CN_BIO_CSS=`
+.cn-bio{margin:1cqi 0 0;padding:1cqi 2cqi 1cqi;border-radius:2cqi;background:#221b2508;
+  box-shadow:inset 0 0 0 1px #221b2514,inset 2.5px 0 0 #b9aec4}
+.cn-bio[data-tier="3"]{box-shadow:inset 0 0 0 1px #221b2514,inset 2.5px 0 0 #ff9412}
+.cn-bio[data-tier="4"]{box-shadow:inset 0 0 0 1px #221b2514,inset 2.5px 0 0 #ff3d7f}
+.cn-bio-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cn-bio-head b{font-size:clamp(7.4px,2.85cqi,9.5px);letter-spacing:.16em;color:#96672c;font-weight:750;line-height:1.15}
+.cn-bio-toggle{border:0;background:none;padding:0;font:inherit;font-size:clamp(7.4px,2.8cqi,9.5px);line-height:1.15;
+  letter-spacing:.06em;color:#8a7d92;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cn-bio-text{margin:.35cqi 0 0;font-size:clamp(8.6px,3.25cqi,10.8px);line-height:1.42;color:#4a3f52;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.cn-bio.open .cn-bio-text{-webkit-line-clamp:unset;display:block;overflow:visible}
+.record-content.cn-bio-expanded{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+`;
+{
+  const st=document.createElement('style');st.id='bioStyle';st.textContent=CN_BIO_CSS;document.head.appendChild(st);
+}
+"""
+
+
+def bio_js():
+    """把小传文案内联进补丁（键为 QID 或 n:姓名）。"""
+    path = os.path.join(HERE, 'data', 'bios.json')
+    if not os.path.exists(path):
+        print('! data/bios.json 不存在，小传将只有结构化兜底')
+        return BIO_JS_TPL.replace('__BIOS__', '{}')
+    bios = json.load(open(path, encoding='utf-8'))
+    payload = json.dumps(bios, ensure_ascii=False, separators=(',', ':'))
+    print('bios', len(bios), 'chars', len(payload))
+    return BIO_JS_TPL.replace('__BIOS__', payload)
+
+
+# 五、一键连开
+#    同一包种一次开 n=min(10,库存) 个，结算口径与单包完全一致；
+#    结果不逐张翻，改成一屏汇总墙（按档位降序，点开看单卡详情与小传）。
+BATCH_JS = r"""
+/* ================= v3：一键连开 ================= */
+const CN_BATCH_CAP=10;
+function cnBatchAllowed(){
+  const name=String(save.currentPack).split(':')[0];
+  return name!=='past'&&name!=='namesake';
+}
+function cnBatchCount(){
+  if(!cnBatchAllowed())return 0;
+  const have=Math.max(0,Number(save.packs[save.currentPack])||0);
+  return Math.min(CN_BATCH_CAP,have);
+}
+
+/* ---- 入口：卡包下方一枚胶囊按钮 ---- */
+const batchWrap=document.createElement('div');
+batchWrap.className='batch-wrap';batchWrap.id='batchWrap';batchWrap.hidden=true;
+batchWrap.innerHTML='<button type="button" class="batch-btn" id="batchButton"></button>';
+stage.insertAdjacentElement('afterend',batchWrap);
+const batchButton=batchWrap.querySelector('#batchButton');
+
+function cnSyncBatch(){
+  const n=cnBatchCount();
+  if(n<2||opening||chestBusy||screen!=='home'){batchWrap.hidden=true;return;}
+  batchWrap.hidden=false;
+  batchButton.innerHTML='<b>连开 ×'+n+'</b><i>共 '+n*packCards(save.currentPack)+' 张</i>';
+}
+const cnRenderTray=renderTray;
+renderTray=function(){cnRenderTray();try{cnSyncBatch();}catch(e){}};
+
+function cnSyncLevel(){
+  levelShown.lv=save.level.lv;
+  levelShown.charge=save.level.charge;
+  levelShown.tints=(save.level.tints||[]).slice(-LEVEL_CELLS);
+  renderLevel();
+}
+
+/* ---- 结算 ---- */
+function cnBatchOpen(n){
+  const key=save.currentPack;
+  if(!cnBatchAllowed()||n<2||(save.packs[key]||0)<n)return;
+  if(pending||save.pending){
+    try{parkPending();}catch(e){}
+    /* 只有 save.pending 没有内存态（老存档/异常退出）时，它只是预抽结果，
+       包数还没扣，直接丢掉不会损失任何东西 */
+    if(save.pending)save.pending=null;
+  }
+  const per=packCards(key),seen=new Set(save.keys),cards=[];
+  let done=0;
+  try{
+    for(let pack=0;pack<n;pack++){
+      const progress=packPityProgress(),people=[];
+      for(let i=0;i<per;i++){
+        const next=drawFromPack(key,save.drama,progress.lv);
+        const who=availableWish(next.person,new Set(save.wishHistory));
+        collectCard(who,next.queue);
+        advancePackPity(progress,who.tier);
+        people.push(who);
+      }
+      try{trophyOnPack(key,people);}catch(e){}
+      try{pityAfterPack(people);}catch(e){}
+      save.draws++;try{trophyDay();}catch(e){}
+      save.packs[key]=(save.packs[key]||0)-1;done++;
+      for(const p of people){
+        const k=personKey(p);
+        cards.push({p,isNew:!seen.has(k)});seen.add(k);
+        try{gainExp(p.tier);}catch(e){}
+      }
+    }
+  }finally{
+    if((save.packs[key]||0)<=0)delete save.packs[key];
+    if(!save.packs[save.currentPack])save.currentPack=ownedPacks()[0]??'base:1';
+    try{cnSyncLevel();}catch(e){}
+    try{storeSave();counters();syncCurrentPack();renderTray();}catch(e){}
+  }
+  if(cards.length)cnRenderBatch(key,cards,done);
+}
+
+/* ---- 结果墙 ---- */
+const batchSection=document.createElement('section');
+batchSection.className='batch';batchSection.id='batchView';batchSection.hidden=true;
+batchSection.innerHTML=`
+  <div class="batch-head"><h2>连开结果</h2><button type="button" class="batch-back" id="batchBack">返回主页</button></div>
+  <p class="batch-sum" id="batchSum"></p>
+  <div class="batch-grid" id="batchGrid"></div>
+  <div class="batch-foot"><button type="button" class="primary" id="batchDone">收下，回主页</button></div>`;
+document.querySelector('#frame > main').appendChild(batchSection);
+views.batch=batchSection;
+
+let cnBatchIO=null;
+function cnBatchObserve(cv,p){
+  cv.__p=p;
+  if(typeof IntersectionObserver!=='function'){portrait(cv,p);return;}
+  if(!cnBatchIO)cnBatchIO=new IntersectionObserver(es=>{
+    for(const en of es){
+      if(!en.isIntersecting)continue;
+      const c=en.target;if(c.__p)try{portrait(c,c.__p);}catch(e){}
+      cnBatchIO.unobserve(c);
+    }
+  },{rootMargin:'160px'});
+  cnBatchIO.observe(cv);
+}
+
+function cnRenderBatch(key,cards,n){
+  const kind=packKind(key);
+  byId('batchHeadName')||0;
+  batchSection.querySelector('h2').textContent='连开 · '+kind.name;
+  const fresh=cards.filter(c=>c.isNew).length;
+  const best=Math.max(...cards.map(c=>c.p.tier));
+  byId('batchSum').innerHTML='连开 <b>'+n+'</b> 个 · 共 <b>'+cards.length+'</b> 张 · 新收 <b>'+fresh+
+    '</b> 张 · 最高 <b class="batch-best '+RARITIES[best].key+'">'+RARITIES[best].key+'</b>';
+  const grid=byId('batchGrid');
+  grid.innerHTML='';
+  cards.sort((a,b)=>b.p.tier-a.p.tier||b.p.score-a.p.score);
+  cards.forEach((c,i)=>{
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='batch-card rarity-frame '+RARITIES[c.p.tier].key+(c.isNew?'':' owned');
+    el.style.setProperty('--i',String(Math.min(i,24)));
+    el.innerHTML='<canvas width="168" height="88" aria-hidden="true"></canvas>'+
+      '<span class="batch-meta"><b></b><i>'+RARITIES[c.p.tier].key+(c.isNew?' 新':'')+'</i></span>';
+    el.querySelector('.batch-meta b').textContent=nameOf(c.p);
+    el.__card=c;
+    grid.appendChild(el);
+    cnBatchObserve(el.querySelector('canvas'),c.p);
+  });
+  show('batch');
+  try{sfx('burst',best);}catch(e){}
+  grid.scrollTop=0;
+  batchSection.scrollTop=0;
+}
+
+byId('batchGrid').addEventListener('click',event=>{
+  const tile=event.target.closest('.batch-card');
+  if(!tile||!tile.__card)return;
+  try{sfx('nav');}catch(e){}
+  renderPerson(tile.__card.p,'batch',false);
+  byId('resultBackLabel').textContent='返回连开';
+  ctaRow.hidden=true;
+});
+byId('batchBack').addEventListener('click',()=>{try{sfx('nav');}catch(e){}show('home');cnSyncBatch();});
+byId('batchDone').addEventListener('click',()=>{
+  try{sfx('nav');}catch(e){}
+  try{prepareNext();}catch(e){show('home');}
+  setTimeout(()=>{try{cnSyncBatch();checkTrophies();}catch(e){}},60);
+});
+byId('resultBack').addEventListener('click',event=>{
+  if(resultSource!=='batch')return;
+  event.stopImmediatePropagation();event.preventDefault();
+  show('batch');
+},true);
+
+/* 撕包动画期间先把连开按钮收起来，避免误点 */
+pouch.addEventListener('pointerdown',()=>{batchWrap.hidden=true;},true);
+
+batchButton.addEventListener('click',()=>{
+  if(opening||chestBusy||screen!=='home')return;
+  const n=cnBatchCount();
+  if(n<2)return;
+  try{sfx('claim');}catch(e){}
+  batchButton.disabled=true;
+  try{cnBatchOpen(n);}catch(e){console.warn('batch interrupted',e);}
+  batchButton.disabled=false;
+});
+
+const CN_BATCH_CSS=`
+.batch-wrap{display:flex;justify-content:center;padding:6px 0 2px}
+.batch-btn{display:inline-flex;align-items:baseline;gap:7px;padding:7px 16px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#fffdf6,#f3ead9);box-shadow:inset 0 0 0 1px #d8c9ad,0 2px 0 #cbb99a,0 8px 14px -10px #2a1c1070;
+  font:inherit;font-size:12px;font-weight:750;letter-spacing:.1em;color:#221b25;cursor:pointer}
+.batch-btn i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.04em;color:#8a7d92}
+.batch-btn:active{transform:translateY(1px)}
+.batch-btn[disabled]{opacity:.6}
+.batch{padding:0 16px 26px}
+.batch-head{display:flex;align-items:center;gap:12px;margin:8px 0 8px}
+.batch-head h2{margin:0;flex:1;font-size:20px;letter-spacing:.1em}
+.batch-back{border:0;background:none;font:inherit;font-size:11.5px;color:#7d7282;letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.batch-sum{margin:0 0 12px;font-size:12px;line-height:1.6;color:#7d7282;letter-spacing:.01em}
+.batch-sum b{font-weight:750;color:#221b25}
+.batch-best.UR{color:#e0007a}.batch-best.SSR{color:#c26a00}.batch-best.SR{color:#7a3fe0}
+.batch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.batch-card{position:relative;display:flex;flex-direction:column;gap:5px;padding:6px;border:0;border-radius:12px;
+  background:#fffdf6;box-shadow:inset 0 0 0 1px #ded2ba,0 2px 0 #e3d8c4;font:inherit;color:#221b25;
+  cursor:pointer;text-align:left;animation:tile-in .42s var(--ease) both;animation-delay:calc(var(--i,0)*16ms)}
+.batch-card canvas{width:100%;height:auto;display:block;border-radius:7px;background:#e9e3d7}
+.batch-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;line-height:1.2}
+.batch-meta b{font-weight:750;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.batch-meta i{font-style:normal;font-weight:750;font-size:9.5px;letter-spacing:.06em;color:#8a7d92;flex:none}
+.batch-card.UR{box-shadow:inset 0 0 0 1.6px #ff3d7f,0 2px 0 #e3d8c4,0 8px 16px -12px #ff3d7f}
+.batch-card.SSR{box-shadow:inset 0 0 0 1.6px #ff9412,0 2px 0 #e3d8c4}
+.batch-card.SR{box-shadow:inset 0 0 0 1.4px #8b4dff,0 2px 0 #e3d8c4}
+.batch-card.R{box-shadow:inset 0 0 0 1.2px #2f7bff,0 2px 0 #e3d8c4}
+.batch-card.owned{opacity:.66}
+.batch-card.UR .batch-meta i{color:#e0007a}
+.batch-card.SSR .batch-meta i{color:#c26a00}
+.batch-card.SR .batch-meta i{color:#7a3fe0}
+.batch-card.R .batch-meta i{color:#2f6fe0}
+.batch-foot{display:flex;justify-content:center;margin:20px 0 4px}
+`;
+{
+  const st=document.createElement('style');st.id='batchStyle';st.textContent=CN_BATCH_CSS;document.head.appendChild(st);
+}
+"""
+
 
 
 
@@ -768,8 +1054,9 @@ def main():
 window.__cn={TOTAL,RARITIES,identityOf,snapshot,drawPerson,loadPerson,CN_MERIT,historicalById,baseIdentityOf,HR:HISTORICAL_ROWS,famousMerit,cardX,tierForX,SCORE_A,SCORE_Q,
   drawFromPack,drawFamousPack,PACK_KINDS,retiredHistoricalIds,
   save,personKey,packKind,packCards,packTiers,HISTORICAL_TIERS,paintLabel,rollShelf,CN_SHELF,CN_SHELF_W,
-  REGIONAL_RESERVES,drawDramaticPack,rollCardTier,requiredDrama,drawTierCandidate,BIRTH_GROUP_WEIGHTS,
+  renderPerson,fitCardText,REGIONAL_RESERVES,drawDramaticPack,rollCardTier,requiredDrama,drawTierCandidate,BIRTH_GROUP_WEIGHTS,
   lastWant:()=>cnLastWant,lastMiss:()=>cnLastMiss,renderDock,
+  batchShow:list=>cnRenderBatch('famous:1',list.map(([k,t])=>({p:loadPerson(k),isNew:t})),list.length),
   resetKeys:()=>{save.keys=[];save.favorites=[];save.merged=[];},
   seed:(n=60)=>{const out=[];for(const row of HISTORICAL_ROWS){if(out.length>=n)break;const it=identityOf(row[0]);const p=snapshot(it,Math.max(12,Math.floor(it.maxAge*.62)));const k=personKey(p);if(save.keys.includes(k))continue;save.keys.push(k);out.push([k,p.tier]);}return out;},
   drawOne:k=>{const r=drawFromPack(k,undefined,30);const p=r.person;return {name:p.name,nation:p.nation,tier:p.tier,key:personKey(p)};},
@@ -890,7 +1177,7 @@ showAbout=function(){{
   openDialog('关于',`<p>《十四亿分之一》取材于公开史料与维基数据，人物生卒、籍贯、身份均为可核查的事实，六项属性由本书按生平自动推定，不是本人自述。</p>
   <p>本作是个人学习用途的改作，不商用、不公开发布；原作《1 in 100 Billion》版权归原作者所有。</p>`);
 }};
-""" + PACK_JS + ART_JS + CRAFT_JS
+""" + PACK_JS + ART_JS + CRAFT_JS + bio_js() + BATCH_JS
 
 
 if __name__ == '__main__':
