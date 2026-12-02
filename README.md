@@ -1,10 +1,12 @@
-# 十四亿分之一 · 中国人物志
+# 十四亿分之一 · 中国人物志（v2）
 
 一个可以直接双击打开的单文件网页游戏：从十四亿中国人里抽一个人，看看他是谁、活在哪一年、长什么样、过得怎么样。
 
 玩法、卡面、稀有度、奖杯、市场、存档结构都沿用原作 **《1 in 100 Billion》**，只把"人"和"文案"换成了中国。
 
-> 打开方式：双击 **`十四亿分之一.exe`**（推荐，会以无地址栏的独立窗口打开）。
+**v2 在 v1 基础上做了四项改动**：卡包图样全部换成中国意象、商店提高非普通包刷新率、底部栏新增「齐心」合成玩法、卡包概率逐包重审并对齐。详见下一节。
+
+> 打开方式：双击 **`十四亿分之一-v2.exe`**（推荐，会以无地址栏的独立窗口打开）。
 > 也可以直接双击 `index.html`。两者都不需要联网、不需要服务器、不需要安装任何东西。
 
 ---
@@ -13,15 +15,27 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `十四亿分之一.exe` | **成品**，10.9 MB 单文件，整份页面内嵌其中，双击即玩 |
+| `十四亿分之一-v2.exe` | **成品**，10.5 MB 单文件，整份页面内嵌其中，双击即玩 |
 | `index.html` | 同一份页面的裸文件，约 7.9 MB，内置字体与全部数据 |
 | `build/app.html` | 构建产物（与 `index.html` 同一份，保留以便对比） |
+| `build/app_dbg.html` | 带 `window.__cn` 测试钩子的调试构建，只用于审计脚本 |
 | `data/` | 人物数据、复核表、抓取缓存 |
-| `tools/` | 抓取与整理脚本 |
-| `notes/` | 源码勘察笔记、id 编码约定、回归报告 |
+| `tools/` | 抓取、整理、审计与截图脚本 |
+| `notes/` | 源码勘察笔记、id 编码约定、回归报告（含 v2 概率审计全表） |
+| `notes/v2-changes.md` | v2 四项改动的实现说明 |
 | `build.py` | 一键构建：数据 + 母版 → `build/app.html` |
 | `tools/launcher.py` | exe 启动器：释放页面、用 Edge/Chrome 应用模式打开 |
 | `tools/make_icon.py` | 生成 exe 图标 |
+
+### v2 改了什么
+
+| # | 改动 | 结果 |
+| --- | --- | --- |
+| 1 | **卡包图样** | 删掉 55 个外国国别包与 3 个外国名人分区包的全部图样；`base` 的地球仪改成书轴、`rare` 的国徽改成玉璧，时代包补青铜鼎／楼阁塔／福船，黄金包换成金元宝，前世回忆包的青海波底纹换成祥云纹。32 种在售卡包的封面与包名一一对应 |
+| 2 | **货架刷新** | 重写 `rollShelf()`，按白名单出包，权重 普通 40 / 蓝 32 / 紫 20 / 金 8；蓝档新增 5 个时代精选孪生包，避免 32% 的蓝位只在两款包之间轮播 |
+| 3 | **「齐心」合成** | 底部栏第 4 格新增入口；任意卡（含最后一张、不含收藏）可投入炉中，4 档换人物卡、6 档换整包；规则与美术见 `notes/v2-changes.md` |
+| 4 | **概率审计** | 32 种包各抽 1 200 次（3.84 万张），全部落在 3σ 内；顺带修掉 `gold:1` 抽不出 SSR、`famous:1` 吐 SR 两处硬伤。全表见 `notes/regression.md` 第 7 节 |
+
 
 ---
 
@@ -122,10 +136,10 @@ python tools/transform.py         # 归一化 + 筛选 → data/people.json + re
 
 ## 七、exe 是怎么封装的
 
-`十四亿分之一.exe` 不是网页的快捷方式，而是一个把页面**装进肚子里**的独立程序：
+`十四亿分之一-v2.exe` 不是网页的快捷方式，而是一个把页面**装进肚子里**的独立程序：
 
 1. 构建时用 PyInstaller `--onefile --noconsole` 把 `index.html` 作为数据文件压进 exe，同捆一个 Python 启动器。
-2. 双击后，启动器把页面释放到 `%LOCALAPPDATA%\OneIn1.4B\index.html`（大小不一致才覆盖，换版本自动更新）。
+2. 双击后，启动器把页面释放到 `%LOCALAPPDATA%\OneIn1.4B-v2\index.html`（大小不一致才覆盖，换版本自动更新）。
 3. 优先用 Edge（其次 Chrome）的**应用模式**打开：`--app=file:///… --window-size=480,960`，没有地址栏、没有标签页，看起来就是个独立小软件。
 4. 6 秒内没等到窗口，就退回系统默认浏览器打开同一个文件——**保证双击一定有反应**。
 5. 页面路径固定，所以 `localStorage` 存档在多次启动之间是连续的（换 exe 版本也不丢）。
@@ -133,12 +147,14 @@ python tools/transform.py         # 归一化 + 筛选 → data/people.json + re
 重新打包：
 
 ```bash
-python tools/make_icon.py      # 生成 build/app.ico
-python -m PyInstaller --noconfirm --clean --onefile --noconsole ^
-  --name cn14 --icon build/app.ico ^
-  --add-data "index.html;payload" tools/launcher.py
-copy /y dist\cn14.exe 十四亿分之一.exe
+python tools/make_icon.py                      # 生成 build/app.ico
+python -m PyInstaller --noconfirm --clean \
+  --distpath build/dist --workpath build/work \
+  build/cn14v2.spec                            # spec 里已写好 payload 与图标
+cp build/dist/cn14v2.exe 十四亿分之一-v2.exe
 ```
+
+v2 把释放目录改成了 `%LOCALAPPDATA%\OneIn1.4B-v2\`，**与 v1 的存档互不干扰**——两个版本可以并存，各玩各的进度。
 
 说明两点：
 

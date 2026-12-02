@@ -18,7 +18,7 @@ from jsblocks import find_literal, replace_literal  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'source', 'original.html')
-OUT = os.path.join(HERE, 'build', 'app.html')
+OUT = os.path.join(HERE, 'build', 'app_dbg.html' if os.environ.get('CN_DEBUG') else 'app.html')
 
 ANCIENT_PLACE_FIX = {
     '慧能': '广东省', '蒙恬': '山东省', '耶律楚材': '北京市', '班昭': '陕西省',
@@ -71,6 +71,529 @@ DROP_PACKS = [
 def load_json(path):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# v2 追加的补丁块（普通字符串，不做 f-string 转义，直接拼在 build_patch 之后）
+# ---------------------------------------------------------------------------
+
+# 一、抽卡兜底：优先在该包标注的档位里找，找不到才退回基础包
+PACK_JS = r"""
+/* ---- v2：过滤包兜底先按标注档位找，不再直接掉回基础包 ---- */
+function cnFallbackCard(kind){
+  const f=kind.filter||{};
+  const tiers=(kind.weights||[]).map((w,i)=>w>0?i:-1).filter(i=>i>=0).reverse();
+  for(const tier of tiers){
+    const pool=HISTORICAL_TIERS[tier];
+    if(!pool||!pool.length)continue;
+    for(let n=0;n<800;n++){
+      const [,e]=pool[Math.floor(Math.random()*pool.length)];
+      const p=snapshot(e.identity,e.start+Math.floor(Math.random()*Math.max(1,e.span)));
+      if(p.tier!==tier)continue;
+      if(f.from!==undefined&&((f.from!==null&&p.birth<f.from)||(f.to!==null&&p.birth>=f.to)))continue;
+      if(f.countries&&!f.countries.includes(p.nation))continue;
+      if(f.female!==undefined&&p.female!==f.female)continue;
+      if(f.age&&(p.age<f.age[0]||p.age>f.age[1]))continue;
+      if(f.test&&!f.test(p))continue;
+      return p;
+    }
+  }
+  return null;
+}
+
+/* ---- v2：重建历史卡池 ----
+   HISTORICAL_TIERS 在补丁之前就按旧的 famousMerit 算完了，
+   而 CN_MERIT 是补丁里才生效的，两边档位对不上（名人包会因此吐 SR）。 */
+for(const pool of HISTORICAL_TIERS)pool.length=0;
+for(const [id] of HISTORICAL_ROWS){
+  if(retiredHistoricalIds.has(id))continue;
+  const identity=identityOf(id);
+  if(!identity)continue;
+  const ages=historicalAgeBoundaries(identity);
+  for(let i=1;i<ages.length;i++){
+    const start=ages[i-1],span=ages[i]-start;
+    const {tier,score}=snapshot(identity,start);
+    HISTORICAL_TIERS[tier].push([span/(identity.maxAge+1),{identity,start,span,score}]);
+  }
+}
+HISTORICAL_TIER_MASS.length=0;
+for(const pool of HISTORICAL_TIERS)HISTORICAL_TIER_MASS.push(pool.reduce((s,[w])=>s+w,0));
+/* 名录里没有 R 档（历史人物最低 SR），名人包的档位行不该显示 R */
+if(PACK_KINDS.famous&&PACK_KINDS.famous.famous)PACK_KINDS.famous.famous.regularTiers=[2,3];
+
+/* ---- v2：按标称档位兜底 ----
+   底层 drawDramaticPack / drawFiltered 抽不到目标档位时会一路降档、最后塞一张 N；
+   REGIONAL_RESERVES 是母版世界人口的旧分桶，换了中国身份后档位会漂。
+   这里统一兜一层：按标称权重先掷档位，结果不是该档就换一张同档位的卡。
+   换卡仍走原包的过滤器（时代 / 性别 / 年龄 / 人物特质），所以主题包不会串味。 */
+const cnDrawFromPack=drawFromPack;
+const CN_RESERVE_KEYS=REGIONAL_RESERVES.map(tier=>tier.flatMap(levels=>levels.flat()));
+function cnPersonFits(p,kind){
+  const f=kind&&kind.filter;
+  if(!f)return true;
+  if(f.from!==undefined&&((f.from!==null&&p.birth<f.from)||(f.to!==null&&p.birth>=f.to)))return false;
+  /* 数据已全为中国籍，国家过滤恒真（母版这里比的是原始国家码，换数据后对不上） */
+  if(f.female!==undefined&&p.female!==f.female)return false;
+  if(f.age&&(p.age<f.age[0]||p.age>f.age[1]))return false;
+  if(f.test&&!f.test(p))return false;
+  return true;
+}
+function cnAgesFor(identity,kind){
+  const f=kind&&kind.filter;
+  return f&&f.age?filterAges(f,identity,false):[Math.floor(Math.random()*(identity.maxAge+1))];
+}
+function cnPickTier(tier,kind){
+  const owned=new Set(save.keys);
+  const keys=CN_RESERVE_KEYS[tier]||[];
+  for(let n=0;n<Math.min(2400,keys.length*2);n++){
+    const p=loadPerson(keys[Math.floor(Math.random()*keys.length)]);
+    if(!p||p.tier!==tier||owned.has(personKey(p))||!cnPersonFits(p,kind))continue;
+    return p;
+  }
+  if(tier>=2){
+    const pool=HISTORICAL_TIERS[tier]||[];
+    for(let n=0;n<1500&&pool.length;n++){
+      const [,e]=pool[Math.floor(Math.random()*pool.length)];
+      const p=snapshot(e.identity,e.start+Math.floor(Math.random()*Math.max(1,e.span)));
+      if(p.tier===tier&&!owned.has(personKey(p))&&cnPersonFits(p,kind))return p;
+    }
+  }
+  for(let n=0;n<6000;n++){
+    const identity=identityOf(1+Math.floor(Math.random()*TOTAL));
+    if(identity.historical)continue;
+    for(const age of cnAgesFor(identity,kind)){
+      const p=snapshot(identity,age);
+      if(p.tier===tier&&!owned.has(personKey(p))&&cnPersonFits(p,kind))return p;
+    }
+  }
+  return null;
+}
+let cnLastWant=-1,cnLastMiss=0;
+drawFromPack=function(key,state=save.drama,lv=save.level.lv){
+  const kind=packKind(key);
+  cnLastWant=-1;
+  const got=cnDrawFromPack(key,state,lv);
+  if(kind.famous||!kind.weights||!got||!got.person)return got;
+  /* 和底层同一套档位权重（含保底加成），保证标称概率就是实际概率 */
+  const want=rollCardTier(urPityWeights(pityWeights(kind.weights),lv));
+  cnLastWant=want;
+  if(got.person.tier===want)return got;
+  const p=cnPickTier(want,kind)||cnPickTier(got.person.tier,kind);
+  if(!p||p.tier!==want)cnLastMiss++;
+  return p?{person:availableWish(p,new Set(save.wishHistory)),queue:got.queue}:got;
+};
+
+/* ---- v2：货架白名单 + 新权重（普通 40 / 蓝 32 / 紫 20 / 金 8） ---- */
+/* 蓝档原本只有「中国精选包 / 稀有包」两种，32% 会刷成两种包轮播；
+   给五个时代包各配一个蓝档精选孪生包，图样复用同一套时代徽记（蓝箔 + 同款图标）。 */
+for(const [base,name] of [['ancient','上古精选包'],['antiquity','先秦精选包'],['medieval','唐宋精选包'],['earlymodern','明清精选包'],['modern','近现代精选包']]){
+  PACK_KINDS[base+'Rare']={name,groups:null,weights:[0,500,100,10,1],lon:null,sky:'rare',filter:PACK_KINDS[base].filter,shelf:'blue'};
+}
+const CN_SHELF={
+  normal:['ancient','antiquity','medieval','earlymodern','modern','cn',
+          'kid','youth','elder','women','men','genius','beauty','lucky','strong','happy','warrior'],
+  blue:['cnRare','rare','ancientRare','antiquityRare','medievalRare','earlymodernRare','modernRare'],
+  purple:['superRare','mega','past','namesake','famous'],
+  gold:['gold','goldFamous'],
+};
+const CN_SHELF_KEYS=new Set(Object.values(CN_SHELF).flat());
+const CN_SHELF_W=[[40,'normal'],[32,'blue'],[20,'purple'],[8,'gold']];
+rollShelf=function(){
+  const offers=[],used=new Set();
+  for(let i=0;i<6;i++){
+    const cat=weighted(CN_SHELF_W,Math.random);
+    const pool=CN_SHELF[cat]||CN_SHELF.normal;
+    const unused=pool.filter(k=>!used.has(k));
+    const list=unused.length?unused:pool;
+    const kind=list[Math.floor(Math.random()*list.length)];
+    used.add(kind);
+    offers.push(kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:kind==='mega'?10:1));
+  }
+  return offers;
+};
+/* 老存档里的外国包：补丁跑在开局那次 restock 之后，这里补一次重掷 */
+if(save.market&&Array.isArray(save.market.offers)){
+  const bad=save.market.offers.length!==6||save.market.offers.some(k=>!CN_SHELF_KEYS.has(String(k).split(':')[0]));
+  if(bad){restock(save.market);save.market.slot=slotKey(Date.now());storeSave();try{updateMarketDot();}catch(e){}}
+}
+"""
+
+# 二、卡包图样：清掉外国、补中国图样、重绘三个时代徽记
+ART_JS = r"""
+/* ---- v2：卡包图样只留中国 ---- */
+for(const k of CN_DROP){delete PACK_ART[k];delete NATION_ICONS[k];}
+
+/* 基础包：摊开的书轴 */
+PACK_ART.base=['#8f1d20','#ffd84a','#b0121a','#ffe9a6','disc'];
+NATION_ICONS.base=(x,c,a,T)=>{
+  x.save();
+  x.fillStyle='rgba(255,244,214,.94)';
+  x.beginPath();x.roundRect(-20,-15,40,30,2.4);x.fill();
+  x.strokeStyle='rgba(120,60,40,.35)';x.lineWidth=1;
+  for(const dx of [-9,0,9]){x.beginPath();x.moveTo(dx,-8.5);x.lineTo(dx,8.5);x.stroke();}
+  x.fillStyle=c;
+  x.beginPath();x.roundRect(-27,-21,54,7,3.44);x.fill();
+  x.beginPath();x.roundRect(-27,14,54,7,3.44);x.fill();
+  x.fillStyle=a;
+  for(const sx of [-1,1])for(const sy of [-1,1]){x.beginPath();x.arc(sx*28.6,sy*17.5,3.1,0,TAU);x.fill();}
+  x.restore();
+};
+
+/* 稀有包：玉璧 */
+PACK_ART.rare=['#1d3f8f','#dbe8ff','#122a63','#9ec8ff','disc'];
+NATION_ICONS.rare=(x,c,a,T)=>{
+  x.save();
+  x.strokeStyle=c;x.lineCap='round';
+  x.lineWidth=5.4;x.beginPath();x.arc(0,0,21,0,TAU);x.stroke();
+  x.lineWidth=1.1;x.beginPath();x.arc(0,0,26.5,0,TAU);x.stroke();
+  x.lineWidth=1.1;x.beginPath();x.arc(0,0,15.2,0,TAU);x.stroke();
+  x.lineWidth=1.3;
+  for(let i=0;i<12;i++){const q=i*TAU/12;x.beginPath();x.arc(Math.cos(q)*24,Math.sin(q)*24,1.3,0,TAU);x.stroke();}
+  x.fillStyle='rgba(8,16,48,.86)';x.fillRect(-5.6,-5.6,11.2,11.2);
+  x.strokeStyle=c;x.lineWidth=1.5;x.strokeRect(-7.2,-7.2,14.4,14.4);
+  x.restore();
+};
+
+/* 时代包徽记：先秦两汉→青铜鼎，唐宋元→楼阁塔，明清近代→福船 */
+const cnEraIcon=paintEraIcon;
+paintEraIcon=function(ctx,era,c){
+  if(era!=='antiquity'&&era!=='medieval'&&era!=='earlymodern')return cnEraIcon(ctx,era,c);
+  const cx=52,cy=62;
+  const glow=ctx.createRadialGradient(cx,cy,4,cx,cy,40);
+  glow.addColorStop(0,rgba(c,.3));glow.addColorStop(1,rgba(c,0));
+  ctx.fillStyle=glow;ctx.fillRect(0,18,104,90);
+  ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineJoin='round';ctx.lineCap='round';
+  if(era==='antiquity'){             /* 青铜鼎 */
+    ctx.fillRect(cx-26.6,cy-25,4.4,9);ctx.fillRect(cx+22.2,cy-25,4.4,9);
+    ctx.beginPath();ctx.roundRect(cx-29,cy-26,9,3.2,1.4);ctx.fill();
+    ctx.beginPath();ctx.roundRect(cx+20,cy-26,9,3.2,1.4);ctx.fill();
+    ctx.beginPath();ctx.roundRect(cx-25,cy-15,50,5.6,1.6);ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx-22,cy-9);ctx.lineTo(cx+22,cy-9);
+    ctx.quadraticCurveTo(cx+25,cy+6,cx+17,cy+11);ctx.lineTo(cx-17,cy+11);
+    ctx.quadraticCurveTo(cx-25,cy+6,cx-22,cy-9);ctx.closePath();ctx.fill();
+    for(const [x0,x1] of [[cx-14,cx-19],[cx-2.4,cx-2.4],[cx+14,cx+19]]){
+      ctx.beginPath();ctx.moveTo(x0,cy+10);ctx.lineTo(x1,cy+30);ctx.lineTo(x1+5,cy+30);
+      ctx.lineTo(x0+5.2,cy+10);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle='rgba(0,0,0,.26)';
+    for(let i=0;i<4;i++){ctx.fillRect(cx-17+i*9,cy-5,5.4,1.9);ctx.fillRect(cx-13.6+i*9,cy-1.4,1.9,3.2);}
+  }else if(era==='medieval'){        /* 楼阁塔 */
+    const eave=(y,w)=>{ctx.beginPath();ctx.moveTo(cx-w,y);
+      ctx.quadraticCurveTo(cx-w*.42,y-4.6,cx,y-8.4);
+      ctx.quadraticCurveTo(cx+w*.42,y-4.6,cx+w,y);
+      ctx.lineTo(cx+w*.62,y+4.2);ctx.lineTo(cx-w*.62,y+4.2);ctx.closePath();ctx.fill();};
+    ctx.fillRect(cx-15,cy+15,30,4.6);
+    ctx.fillRect(cx-10,cy+3,20,12);eave(cy+3,23);
+    ctx.fillRect(cx-7.4,cy-9,14.8,12);eave(cy-9,18.6);
+    ctx.fillRect(cx-5,cy-20,10,11);eave(cy-20,14.4);
+    ctx.fillRect(cx-1.3,cy-34,2.6,14);
+    ctx.beginPath();ctx.arc(cx,cy-36,2.2,0,TAU);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.4)';
+    ctx.beginPath();ctx.moveTo(cx-3.2,cy+15);ctx.lineTo(cx-3.2,cy+8);
+    ctx.arc(cx,cy+8,3.2,Math.PI,0);ctx.lineTo(cx+3.2,cy+15);ctx.closePath();ctx.fill();
+  }else{                             /* 福船 */
+    ctx.beginPath();ctx.moveTo(cx-33,cy+9);ctx.quadraticCurveTo(cx-30,cy+21,cx-18,cy+23);
+    ctx.lineTo(cx+18,cy+23);ctx.quadraticCurveTo(cx+30,cy+21,cx+33,cy+7);
+    ctx.lineTo(cx+24,cy+13);ctx.lineTo(cx-24,cy+13);ctx.closePath();ctx.fill();
+    ctx.fillRect(cx-27,cy+1,6,9);ctx.fillRect(cx+22,cy+3,5,7);
+    ctx.fillRect(cx-1.6,cy-34,3.2,46);
+    ctx.beginPath();ctx.moveTo(cx+4,cy-31);ctx.quadraticCurveTo(cx+26,cy-26,cx+25,cy-7);
+    ctx.lineTo(cx+4,cy-7);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.28)';
+    for(let i=0;i<5;i++){const y=cy-27.6+i*4.3;ctx.fillRect(cx+4.6,y,20.4-i*.55,1.5);}
+    ctx.fillRect(cx-1.6,cy-34,3.2,5);
+  }
+};
+
+/* 黄金包：王冠 → 金元宝 */
+const cnJewel=paintJewel;
+paintJewel=function(ctx,name){
+  if(name!=='gold')return cnJewel(ctx,name);
+  const cx=52,cy=62,dark='#3a2206',rim='#ffe9a0';
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+  const d=ctx.createRadialGradient(cx-8,cy-10,2,cx,cy,30);
+  d.addColorStop(0,shade(dark,.25));d.addColorStop(1,dark);
+  ctx.fillStyle=d;ctx.beginPath();ctx.arc(cx,cy,29,0,TAU);ctx.fill();ctx.restore();
+  ctx.strokeStyle=rim;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,29,0,TAU);ctx.stroke();
+  ctx.lineWidth=.4;ctx.beginPath();ctx.arc(cx,cy,25.6,0,TAU);ctx.stroke();
+  const g=ctx.createLinearGradient(0,cy-14,0,cy+15);
+  g.addColorStop(0,'#fff6c4');g.addColorStop(.45,'#f7cb56');g.addColorStop(1,'#c4831a');
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  ctx.moveTo(cx-22,cy-5);
+  ctx.quadraticCurveTo(cx-21,cy+8,cx-11,cy+11);
+  ctx.lineTo(cx+11,cy+11);
+  ctx.quadraticCurveTo(cx+21,cy+8,cx+22,cy-5);
+  ctx.quadraticCurveTo(cx+14,cy-1,cx+9,cy-5);
+  ctx.quadraticCurveTo(cx+5,cy-10,cx+5.5,cy-13);
+  ctx.lineTo(cx-5.5,cy-13);
+  ctx.quadraticCurveTo(cx-5,cy-10,cx-9,cy-5);
+  ctx.quadraticCurveTo(cx-14,cy-1,cx-22,cy-5);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(110,64,8,.42)';ctx.lineWidth=.9;ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=1.4;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(cx-13,cy+8.6);ctx.quadraticCurveTo(cx,cy+11.4,cx+13,cy+8.6);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx-6.5,cy-11.4);ctx.lineTo(cx+6.5,cy-11.4);ctx.stroke();
+};
+
+/* 前世回忆包底纹：青海波 → 祥云纹（三个云头一组，错行排布） */
+const cnPattern=paintPattern;
+paintPattern=function(ctx,w,h,kind){
+  if(kind!=='past')return cnPattern(ctx,w,h,kind);
+  let g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#16324f');g.addColorStop(.55,'#1d4b5e');g.addColorStop(1,'#0c1c30');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.lineWidth=.62;ctx.lineCap='round';ctx.lineJoin='round';
+  const cloud=(x,y,s)=>{
+    ctx.beginPath();
+    ctx.arc(x-4*s,y,3.1*s,Math.PI*1.04,Math.PI*1.96);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x,y-1.5*s,4.2*s,Math.PI*1.06,Math.PI*1.94);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x+4.2*s,y,3.3*s,Math.PI*1.04,Math.PI*1.96);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x-7.1*s,y+0.2*s);ctx.lineTo(x+7.5*s,y+0.2*s);
+    ctx.stroke();
+  };
+  for(let row=0,y=10;y<h+18;row++,y+=17)for(let x=(row%2?-11:0);x<w+22;x+=22){
+    ctx.strokeStyle='rgba(158,232,238,.16)';
+    cloud(x,y,1);
+    ctx.strokeStyle='rgba(198,246,250,.09)';
+    cloud(x+3,y+8,.72);
+  }
+  const fog=ctx.createRadialGradient(52,64,4,52,64,48);
+  fog.addColorStop(0,'rgba(190,240,250,.32)');fog.addColorStop(1,'rgba(190,240,250,0)');
+  ctx.fillStyle=fog;ctx.fillRect(0,0,w,h);
+};
+"""
+
+# 三、齐心（合成玩法）
+CRAFT_JS = r"""
+/* ================= v2：齐心 ================= */
+const CN_TCOLOR=['#9aa6ba','#2f7bff','#8b4dff','#ff9412','#ff3d7f'];
+const CN_RECIPES=[
+  {id:'c1',type:'card',tier:1,cost:[[0,10]]},
+  {id:'c2',type:'card',tier:2,cost:[[1,8]]},
+  {id:'c3',type:'card',tier:3,cost:[[2,8]]},
+  {id:'c4',type:'card',tier:4,cost:[[3,10]]},
+  {id:'p1',type:'pack',pack:'base:5',cost:[[0,12]]},
+  {id:'p2',type:'pack',pack:'cn:3',cost:[[0,20]]},
+  {id:'p3',type:'pack',pack:'cnRare:1',cost:[[1,10]]},
+  {id:'p4',type:'pack',pack:'superRare:1',cost:[[1,18]]},
+  {id:'p5',type:'pack',pack:'famous:1',cost:[[2,12]]},
+  {id:'p6',type:'pack',pack:'goldFamous:1',cost:[[3,8]]},
+];
+
+/* load() 用固定字段白名单重建 save，新字段只能自己从 localStorage 读回 */
+save.merged=(()=>{
+  try{const raw=JSON.parse(localStorage.getItem(STORE))||{};return Array.isArray(raw.merged)?raw.merged.filter(validKey).slice(-4000):[];}
+  catch(e){return [];}
+})();
+
+const cnTierKeys=()=>{
+  const fav=new Set(save.favorites),m=[[],[],[],[],[]];
+  for(const key of save.keys){if(fav.has(key))continue;const t=keyTier(key);if(t>=0&&t<5)m[t].push(key);}
+  return m;
+};
+const cnBalance=()=>cnTierKeys().map(list=>list.length);
+
+function cnSpend(cost){
+  const m=cnTierKeys();
+  for(const [t,n] of cost)if(m[t].length<n)return false;
+  const drop=new Set();
+  for(const [t,n] of cost){
+    const pick=m[t].map(key=>({key,score:loadPerson(key).score||0})).sort((a,b)=>a.score-b.score).slice(0,n);
+    for(const it of pick)drop.add(it.key);
+  }
+  save.keys=save.keys.filter(k=>!drop.has(k));
+  save.merged=(save.merged||[]).concat([...drop]).slice(-4000);
+  storeSave();
+  return true;
+}
+
+function cnNewCard(tier){
+  const owned=new Set(save.keys);
+  if(tier<=1){
+    for(let n=0;n<6000;n++){
+      const identity=identityOf(1+Math.floor(Math.random()*TOTAL));
+      if(identity.historical)continue;
+      const p=snapshot(identity,Math.floor(Math.random()*(identity.maxAge+1)));
+      if(p.tier===tier&&!owned.has(personKey(p))){save.keys.push(personKey(p));return p;}
+    }
+    return null;
+  }
+  const pool=HISTORICAL_TIERS[tier]||[];
+  for(let n=0;n<900&&pool.length;n++){
+    const [,e]=pool[Math.floor(Math.random()*pool.length)];
+    const p=snapshot(e.identity,e.start+Math.floor(Math.random()*Math.max(1,e.span)));
+    if(p.tier===tier&&!owned.has(personKey(p))){save.keys.push(personKey(p));return p;}
+  }
+  return null;
+}
+
+function cnRowHTML(r){
+  const cost=r.cost.map(([t,n])=>`<span class="craft-cost"><i style="background:${CN_TCOLOR[t]}"></i>${RARITIES[t].key} × ${n}</span>`).join('');
+  let gain;
+  if(r.type==='card'){
+    gain=`<span class="craft-gain"><b style="color:${CN_TCOLOR[r.tier]}">${RARITIES[r.tier].key}</b>&nbsp;卡 × 1</span>`;
+  }else{
+    const key=r.pack;
+    gain=`<span class="craft-gain"><canvas data-craft-pack="${key}" aria-hidden="true"></canvas>${safe(packKind(key).name)}<small>× ${packCards(key)}</small></span>`;
+  }
+  return `<div class="craft-row">${cost}<span class="craft-arrow">→</span>${gain}<button type="button" class="craft-go" id="craft-${r.id}" data-craft="${r.id}">合成</button></div>`;
+}
+
+let craftBuilt=false;
+function buildCraft(){
+  byId('craftCards').innerHTML=CN_RECIPES.filter(r=>r.type==='card').map(cnRowHTML).join('');
+  byId('craftPacks').innerHTML=CN_RECIPES.filter(r=>r.type==='pack').map(cnRowHTML).join('');
+  for(const cv of document.querySelectorAll('#craftPacks canvas[data-craft-pack]'))mountMiniPack(cv,cv.dataset.craftPack,.5,-.05);
+  craftBuilt=true;
+}
+
+function renderCraft(){
+  if(!craftBuilt)buildCraft();
+  const bal=cnBalance(),total=bal.reduce((a,b)=>a+b,0);
+  byId('craftCount').textContent=total?'可用 '+total+' 张':'';
+  byId('craftPool').innerHTML=total
+    ?bal.map((n,t)=>`<span class="craft-chip"><i style="background:${CN_TCOLOR[t]}"></i>${RARITIES[t].key} ${n}</span>`).join('')
+    :'';
+  const empty=!save.keys.length;
+  if(empty)byId('craftPool').innerHTML='<span class="craft-none">还没有卡。先去开一包，再回来合 —— 下面的配方会一直列在这里。</span>';
+  for(const r of CN_RECIPES){
+    const btn=byId('craft-'+r.id);
+    if(!btn)continue;
+    const need=r.cost.reduce((s,[t,n])=>s+Math.max(0,n-(bal[t]||0)),0);
+    btn.disabled=need>0;
+    btn.textContent=need>0?('还差 '+need+' 张'):'合成';
+  }
+}
+
+function cnShowCard(p,cost){
+  const paid=cost.map(([t,n])=>`${n} 张 ${RARITIES[t].key}`).join(' ＋ ');
+  openDialog('合成成功',`<p class="gift-lead">${paid}，换来了这一张。</p>
+    <div class="craft-result"><article class="binder-card rarity-frame ${RARITIES[p.tier].key}">
+      <span class="thumb"><canvas width="336" height="176" aria-hidden="true"></canvas></span>
+      <span class="binder-meta"><strong>${safe(nameOf(p))}</strong><small>${safe(p.place)} · ${Math.floor(p.age/12)||p.age}${p.age>=12?'岁':'个月'}</small></span>
+      <div class="portrait-meta binder-portrait-meta">${serial(p)}${cardGrade(p,personKey(p))}</div>
+    </article></div>
+    <div class="share-actions"><button type="button" class="claim" data-goto="binder">去图鉴看看</button></div>`);
+  const cv=byId('dialogBody').querySelector('canvas');
+  if(cv)portrait(cv,p);
+}
+
+/* ---- 页面与入口 ---- */
+const CN_CRAFT_CSS=`
+.craft h2{margin:4px 0 12px;font-size:26px;letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.craft h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#b98e4c,#b98e4c00)}
+.craft-count{font-size:11px;font-weight:750;letter-spacing:.08em;color:#96672c;white-space:nowrap}
+.craft-lead{margin:0 0 14px;font-size:12.5px;line-height:1.65;color:#7d7282;letter-spacing:.01em}
+.craft-pool{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.craft-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#fffdf6;
+  box-shadow:inset 0 0 0 1px #ded2ba;font-size:11px;font-weight:750;letter-spacing:.06em;color:#221b25}
+.craft-chip i{width:7px;height:7px;border-radius:50%;display:block}
+.craft-h{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:13.5px;font-weight:750;letter-spacing:.18em;color:#221b25;text-indent:.18em}
+.craft-h:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#b98e4c66,#b98e4c00)}
+.craft-list{display:flex;flex-direction:column;gap:8px}
+.craft-list.craft-hide{display:none}
+.craft-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(180deg,#fffdf7,#f7f0e3);box-shadow:inset 0 0 0 1px #e2d6c0,inset 0 1px 0 #fff,0 2px 6px -4px #6b5a4466}
+.craft-cost{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;font-weight:750;letter-spacing:.04em;color:#221b25}
+.craft-cost i{width:7px;height:7px;border-radius:50%;display:block}
+.craft-arrow{flex:none;font-size:11px;color:#96672c;opacity:.75}
+.craft-gain{flex:1;display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:12px;font-weight:750;color:#221b25}
+.craft-gain canvas{width:20px;height:28px;flex:none;filter:drop-shadow(0 2px 2px #2a1a3a44)}
+.craft-gain small{font-size:10.5px;font-weight:750;color:#96672c}
+.craft-go{flex:none;min-width:64px;height:27px;padding:0 8px;border:0;border-radius:14px;font-size:11px;font-weight:750;letter-spacing:.06em;
+  color:#f6efdf;background:linear-gradient(180deg,#3a3152,#1f1933);box-shadow:inset 0 1px 0 #ffffff2e,0 2px 6px -3px #1c1630aa;cursor:pointer}
+.craft-go:disabled{background:#221b2510;color:#a99fae;box-shadow:inset 0 0 0 1px #e2d6c0;letter-spacing:0;cursor:default}
+.craft-none{display:block;padding:22px 4px;text-align:center;font-size:12.5px;line-height:1.7;color:#7d7282}
+.craft-result{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0 10px}
+.craft-result .binder-card{width:196px}
+`;
+{
+  const st=document.createElement('style');st.id='craftStyle';st.textContent=CN_CRAFT_CSS;document.head.appendChild(st);
+}
+const craftSection=document.createElement('section');
+craftSection.className='market craft';craftSection.id='craftView';craftSection.hidden=true;
+craftSection.setAttribute('aria-labelledby','craftTitle');
+craftSection.innerHTML=`<h2 id="craftTitle">齐心<span class="craft-count" id="craftCount"></span></h2>
+  <p class="craft-lead">众人拾柴。把手里多余的卡投进炉里，换一张更难得的，或者换一整包。收藏（♥）里的卡不会被拿去。</p>
+  <div class="craft-pool" id="craftPool"></div>
+  <h3 class="craft-h">合成人物</h3>
+  <div class="craft-list" id="craftCards"></div>
+  <h3 class="craft-h">合成卡包</h3>
+  <div class="craft-list" id="craftPacks"></div>`;
+document.querySelector('#frame > main').appendChild(craftSection);
+views.craft=craftSection;
+
+const craftButton=document.createElement('button');
+craftButton.type='button';craftButton.className='entry';craftButton.id='craftButton';
+craftButton.innerHTML=`<span class="entry-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4c1.9 2.9 4.7 4.5 4.7 7.9a4.7 4.7 0 0 1-9.4 0c0-3.4 2.8-5 4.7-7.9Z"/><path d="M5 19.2 19 15.4M5 15.4 19 19.2"/></svg></span><span>齐心</span>`;
+byId('marketButton').before(craftButton);
+/* 底部栏从 4 格变 5 格：先就地改一次列数，后面 renderDock 再按可见按钮数算 */
+{
+  const dock=document.querySelector('.home-entries');
+  if(dock)dock.style.gridTemplateColumns='repeat('+[...dock.children].filter(b=>!b.hidden).length+',1fr)';
+}
+tabIds.craft='craftButton';
+craftButton.addEventListener('click',()=>{
+  if(opening||chestBusy)return;
+  sfx('nav');renderCraft();show('craft');
+});
+
+/* 底部栏列数写死了 3+市场，改成按可见按钮数 */
+const cnRenderDock=renderDock;
+renderDock=function(){
+  cnRenderDock();
+  const nav=document.querySelector('.home-entries');
+  if(nav)nav.style.gridTemplateColumns='repeat('+[...nav.children].filter(b=>!b.hidden).length+',1fr)';
+};
+
+/* ---- 操作 ---- */
+craftSection.addEventListener('click',event=>{
+  const btn=event.target.closest('[data-craft]');
+  if(!btn||btn.disabled)return;
+  const r=CN_RECIPES.find(x=>x.id===btn.dataset.craft);
+  if(!r)return;
+  if(r.type==='card'){
+    if(!cnSpend(r.cost))return;
+    const p=cnNewCard(r.tier);
+    storeSave();renderCraft();
+    if(!p){openDialog('炉火未旺','<p class="gift-lead">这一档暂时没能炼出新的卡，材料已退回你的图鉴。</p>');return;}
+    sfx('levelUp');cnShowCard(p,r.cost);
+  }else{
+    if(!cnSpend(r.cost))return;
+    const key=r.pack,n=packCards(key);
+    save.packs[key]=(save.packs[key]||0)+n;
+    if(!save.packs[save.currentPack])save.currentPack=key;
+    storeSave();renderCraft();sfx('claim');
+    try{syncCurrentPack();renderTray();}catch(e){}
+    openDialog('已入包库',`<p class="gift-lead">${safe(packKind(key).name)} × ${n} 已经放进主页的卡包栏。</p>
+      <div class="share-actions"><button type="button" class="claim" data-goto="home">去开包</button></div>`);
+  }
+});
+dialog.addEventListener('click',event=>{
+  const go=event.target.closest('[data-goto]');
+  if(!go)return;
+  dialog.close();
+  show(go.dataset.goto);
+});
+
+/* 献出的卡仍计入奖杯：临时把 merged 缝进 save.keys 再算一次 */
+const cnTrophyStats=trophyStats;
+trophyStats=function(){
+  const keys=save.keys,extra=save.merged||[];
+  if(!extra.length)return cnTrophyStats();
+  save.keys=keys.concat(extra);
+  try{return cnTrophyStats();}finally{save.keys=keys;}
+};
+"""
+
 
 
 # 母版对 id 做了可逆混淆：数据字面量里存的是"公开 id"，运行时按表区别处理
@@ -203,8 +726,10 @@ def main():
          "byId('gameTagline').textContent=tr('从十四亿中国人里，抽一个他／她');"),
         ("document.title=tr('1000亿分之一');", "document.title=tr('十四亿分之一 · 中国人物志');"),
         ('4,"中国","东亚","CN",0,0,"Q16574"', '4,"浙江省","东亚","CN",0,0,"Q16574"'),
-        ("const pool=HISTORICAL_ROWS.filter(row=>f.countries?",
-         "const pool=HISTORICAL_ROWS.filter(row=>!retiredHistoricalIds.has(row[0])&&f.countries?"),
+        ("      const pool=HISTORICAL_ROWS.filter(row=>f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0])));",
+         "      const pool=HISTORICAL_ROWS.filter(row=>!retiredHistoricalIds.has(row[0])&&(f.countries?f.countries.includes(row[11]):filterAccepts({...f,profiles:null,places:null},identityOf(row[0]))));"),
+        ("  return drawFromPack('base:1',save.drama,lv).person;",
+         "  return cnFallbackCard(kind)??drawFromPack('base:1',save.drama,lv).person;"),
         ("    const {identity,start,span}=pool[(offset+n)%pool.length][1];",
          "    const {identity,start,span}=pool[(offset+n)%pool.length][1];\n"
          "    if(retiredHistoricalIds.has(identity.id))continue;"),
@@ -242,6 +767,12 @@ def main():
 /* 测试钩子：仅 --debug 构建存在 */
 window.__cn={TOTAL,RARITIES,identityOf,snapshot,drawPerson,loadPerson,CN_MERIT,historicalById,baseIdentityOf,HR:HISTORICAL_ROWS,famousMerit,cardX,tierForX,SCORE_A,SCORE_Q,
   drawFromPack,drawFamousPack,PACK_KINDS,retiredHistoricalIds,
+  save,personKey,packKind,packCards,packTiers,HISTORICAL_TIERS,paintLabel,rollShelf,CN_SHELF,CN_SHELF_W,
+  REGIONAL_RESERVES,drawDramaticPack,rollCardTier,requiredDrama,drawTierCandidate,BIRTH_GROUP_WEIGHTS,
+  lastWant:()=>cnLastWant,lastMiss:()=>cnLastMiss,renderDock,
+  resetKeys:()=>{save.keys=[];save.favorites=[];save.merged=[];},
+  seed:(n=60)=>{const out=[];for(const row of HISTORICAL_ROWS){if(out.length>=n)break;const it=identityOf(row[0]);const p=snapshot(it,Math.max(12,Math.floor(it.maxAge*.62)));const k=personKey(p);if(save.keys.includes(k))continue;save.keys.push(k);out.push([k,p.tier]);}return out;},
+  drawOne:k=>{const r=drawFromPack(k,undefined,30);const p=r.person;return {name:p.name,nation:p.nation,tier:p.tier,key:personKey(p)};},
   rows:HISTORICAL_ROWS_ALL.length,active:HISTORICAL_ROWS.length,
   famous:()=>{const p=drawPerson();return {name:p.name,role:p.role,place:p.nation,tier:p.tier,age:p.age,score:p.score};},
   byName:n=>{const r=HISTORICAL_ROWS.find(x=>x[1]===n);if(!r)return null;const it=identityOf(r[0]);const p=snapshot(it,Math.min(it.maxAge,30*12));
@@ -359,7 +890,7 @@ showAbout=function(){{
   openDialog('关于',`<p>《十四亿分之一》取材于公开史料与维基数据，人物生卒、籍贯、身份均为可核查的事实，六项属性由本书按生平自动推定，不是本人自述。</p>
   <p>本作是个人学习用途的改作，不商用、不公开发布；原作《1 in 100 Billion》版权归原作者所有。</p>`);
 }};
-"""
+""" + PACK_JS + ART_JS + CRAFT_JS
 
 
 if __name__ == '__main__':

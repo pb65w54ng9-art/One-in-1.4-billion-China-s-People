@@ -1,0 +1,8036 @@
+[
+ {
+  "qid": "Q172466",
+  "sl": 79,
+  "birth_raw": "1948-02-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "朱棣文",
+  "zh_lang": "zh-hans",
+  "en": "Steven Chu",
+  "pob": "Q38022",
+  "pob_label": "圣路易斯",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q169470",
+   "Q61048378",
+   "Q82955",
+   "Q83307"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q16389",
+  "sl": 75,
+  "birth_raw": "1933-11-04T00:00:00Z",
+  "death_raw": "2018-09-23T00:00:00Z",
+  "zh": "高锟",
+  "zh_lang": "zh-hans",
+  "en": "Charles K. Kao",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q145",
+   "Q30"
+  ],
+  "cod": [
+   "阿尔茨海默病"
+  ],
+  "occ": [
+   "Q131524",
+   "Q1326886",
+   "Q1622272",
+   "Q169470",
+   "Q205375",
+   "Q901",
+   "Q978044"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q192715",
+  "sl": 67,
+  "birth_raw": "1936-01-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "丁肇中",
+  "zh_lang": "zh-hans",
+  "en": "Samuel C. C. Ting",
+  "pob": "Q485172",
+  "pob_label": "安阿伯",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q202138",
+  "sl": 66,
+  "birth_raw": "1939-02-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "崔琦",
+  "zh_lang": "zh-hans",
+  "en": "Daniel C. Tsui",
+  "pob": "Q807063",
+  "pob_label": "宝丰县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q234891",
+  "sl": 61,
+  "birth_raw": "1955-10-07T00:00:00Z",
+  "death_raw": null,
+  "zh": "马友友",
+  "zh_lang": "zh-hans",
+  "en": "Yo-Yo Ma",
+  "pob": "Q90",
+  "pob_label": "巴黎",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q142",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13219637",
+   "Q16145150",
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q234778",
+  "sl": 57,
+  "birth_raw": "1964-09-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "张曼玉",
+  "zh_lang": "zh-hans",
+  "en": "Maggie Cheung",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581072",
+  "countries": [
+   "Q145"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q18581305",
+   "Q33999",
+   "Q4610556"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q55431",
+  "sl": 57,
+  "birth_raw": "1958-07-17T00:00:00Z",
+  "death_raw": null,
+  "zh": "王家卫",
+  "zh_lang": "zh-hans",
+  "en": "Wong Kar-wai",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q8646"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3282637"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q55432",
+  "sl": 50,
+  "birth_raw": "1946-09-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "吴宇森",
+  "zh_lang": "zh-hans",
+  "en": "John Woo",
+  "pob": "Q16572",
+  "pob_label": "广州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q7042855"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q334760",
+  "sl": 41,
+  "birth_raw": "1949-04-04T00:00:00Z",
+  "death_raw": null,
+  "zh": "丘成桐",
+  "zh_lang": "zh-hans",
+  "en": "Shing-Tung Yau",
+  "pob": "Q59100",
+  "pob_label": "汕头市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q121594",
+   "Q1622272",
+   "Q170790",
+   "Q901"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q465311",
+  "sl": 31,
+  "birth_raw": "1987-02-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "王羽佳",
+  "zh_lang": "zh-hans",
+  "en": "Yuja Wang",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q486748",
+   "Q639669"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q532587",
+  "sl": 29,
+  "birth_raw": "1882-04-05T00:00:00Z",
+  "death_raw": "1913-03-22T00:00:00Z",
+  "zh": "宋教仁",
+  "zh_lang": "zh-hans",
+  "en": "Song Jiaoren",
+  "pob": "Q1338527",
+  "pob_label": "桃源县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3242115",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q530957",
+  "sl": 28,
+  "birth_raw": "1952-10-13T00:00:00Z",
+  "death_raw": null,
+  "zh": "尊龙",
+  "zh_lang": "zh-hans",
+  "en": "John Lone",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q10800557",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q470104",
+  "sl": 27,
+  "birth_raw": "1955-04-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "杜琪峰",
+  "zh_lang": "zh-hans",
+  "en": "Johnnie To",
+  "pob": "Q239143",
+  "pob_label": "九龍",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q527143",
+  "sl": 26,
+  "birth_raw": "1912-02-15T00:00:00Z",
+  "death_raw": "1935-07-17T00:00:00Z",
+  "zh": "聂耳",
+  "zh_lang": "zh-hans",
+  "en": "Nie Er",
+  "pob": "Q182852",
+  "pob_label": "昆明市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "溺水"
+  ],
+  "occ": [
+   "Q1259917",
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q284278",
+  "sl": 26,
+  "birth_raw": "1901-11-06T00:00:00Z",
+  "death_raw": "1930-11-14T00:00:00Z",
+  "zh": "杨开慧",
+  "zh_lang": "zh-hans",
+  "en": "Yang Kaihui",
+  "pob": "Q6347703",
+  "pob_label": "开慧镇",
+  "gender": "Q6581072",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [
+   "枪伤",
+   "槍傷"
+  ],
+  "occ": [
+   "Q49757",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q716022",
+  "sl": 25,
+  "birth_raw": "1981-03-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "林俊杰",
+  "zh_lang": "zh-hans",
+  "en": "JJ Lin",
+  "pob": "Q334",
+  "pob_label": "新加坡",
+  "gender": "Q6581097",
+  "countries": [
+   "Q334"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q488205",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q702808",
+  "sl": 24,
+  "birth_raw": "1882-12-18T00:00:00Z",
+  "death_raw": "1916-11-08T00:00:00Z",
+  "zh": "蔡锷",
+  "zh_lang": "zh-hans",
+  "en": "Tsai E",
+  "pob": "Q1337882",
+  "pob_label": "邵阳县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q29520"
+  ],
+  "cod": [
+   "結核病",
+   "结核",
+   "结核病"
+  ],
+  "occ": [
+   "Q220098",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q283110",
+  "sl": 22,
+  "birth_raw": "1961-09-30T00:00:00Z",
+  "death_raw": null,
+  "zh": "叶倩文",
+  "zh_lang": "zh-hans",
+  "en": "Sally Yeh",
+  "pob": "Q1867",
+  "pob_label": "台北市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q16"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q463096",
+  "sl": 20,
+  "birth_raw": "1895-09-04T00:00:00Z",
+  "death_raw": "1928-05-01T00:00:00Z",
+  "zh": "向警予",
+  "zh_lang": "zh-hans",
+  "en": "Xiang Jingyu",
+  "pob": "Q1338905",
+  "pob_label": "溆浦县",
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1930187",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q707376",
+  "sl": 19,
+  "birth_raw": "1877-12-02T00:00:00Z",
+  "death_raw": "1927-06-02T00:00:00Z",
+  "zh": "王国维",
+  "zh_lang": "zh-hans",
+  "en": "Wang Guowei",
+  "pob": "Q286266",
+  "pob_label": "海宁市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q29520"
+  ],
+  "cod": [
+   "溺水"
+  ],
+  "occ": [
+   "Q14467526",
+   "Q201788",
+   "Q20826540",
+   "Q49757"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q514117",
+  "sl": 19,
+  "birth_raw": "1985-11-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "孙悦",
+  "zh_lang": "zh-hans",
+  "en": "Sun Yue",
+  "pob": "Q58695",
+  "pob_label": "沧州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q701039",
+  "sl": 19,
+  "birth_raw": "1972-08-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "郑秀文",
+  "zh_lang": "zh-hans",
+  "en": "Sammi Cheng",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q704041",
+  "sl": 19,
+  "birth_raw": "1974-07-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈奕迅",
+  "zh_lang": "zh-hans",
+  "en": "Eason Chan",
+  "pob": "Q1054923",
+  "pob_label": "英属香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q177220",
+   "Q33999",
+   "Q55960555",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q714449",
+  "sl": 19,
+  "birth_raw": "1950-08-23T00:00:00Z",
+  "death_raw": null,
+  "zh": "谭咏麟",
+  "zh_lang": "zh-hans",
+  "en": "Alan Tam",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q177220",
+   "Q33999",
+   "Q55960555",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q960141",
+  "sl": 19,
+  "birth_raw": "1957-12-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "尔冬升",
+  "zh_lang": "zh-hans",
+  "en": "Derek Yee",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q33999",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q710715",
+  "sl": 19,
+  "birth_raw": "1974-04-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "吴京",
+  "zh_lang": "zh-hans",
+  "en": "Wu Jing",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q2526255",
+   "Q28389",
+   "Q33999"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q970019",
+  "sl": 19,
+  "birth_raw": "1979-10-05T00:00:00Z",
+  "death_raw": null,
+  "zh": "姚晨",
+  "zh_lang": "zh-hans",
+  "en": "Yao Chen",
+  "pob": "Q1025430",
+  "pob_label": "石狮市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2259451",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q647405",
+  "sl": 19,
+  "birth_raw": "1979-07-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "王治郅",
+  "zh_lang": "zh-hans",
+  "en": "Wang Zhizhi",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646",
+   "Q5137571"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q931115",
+  "sl": 19,
+  "birth_raw": "1974-01-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "熊倪",
+  "zh_lang": "zh-hans",
+  "en": "Xiong Ni",
+  "pob": "Q174091",
+  "pob_label": "长沙市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q16004431"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1339288",
+  "sl": 19,
+  "birth_raw": "1969-10-07T00:00:00Z",
+  "death_raw": null,
+  "zh": "江津",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Jin",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q937857"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q708753",
+  "sl": 19,
+  "birth_raw": "1877-04-23T00:00:00Z",
+  "death_raw": "1925-08-20T00:00:00Z",
+  "zh": "廖仲恺",
+  "zh_lang": "zh-hans",
+  "en": "Liao Zhongkai",
+  "pob": "Q62",
+  "pob_label": "旧金山",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q677426",
+  "sl": 18,
+  "birth_raw": "1905-06-13T00:00:00Z",
+  "death_raw": "1945-10-30T00:00:00Z",
+  "zh": "冼星海",
+  "zh_lang": "zh-hans",
+  "en": "Xian Xinghai",
+  "pob": "Q14773",
+  "pob_label": "澳門",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "結核病",
+   "结核",
+   "结核病"
+  ],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q113716966",
+  "sl": 18,
+  "birth_raw": "1972-12-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "毛宁",
+  "zh_lang": "zh-hans",
+  "en": "Mao Ning",
+  "pob": "Q215755",
+  "pob_label": "湘潭市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q193391"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q698103",
+  "sl": 18,
+  "birth_raw": "1984-03-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "李宇春",
+  "zh_lang": "zh-hans",
+  "en": "Li Yuchun",
+  "pob": "Q30002",
+  "pob_label": "成都市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q55960555",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q708766",
+  "sl": 18,
+  "birth_raw": "1966-04-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "林忆莲",
+  "zh_lang": "zh-hans",
+  "en": "Sandy Lam",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q639669"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2658847",
+  "sl": 18,
+  "birth_raw": "1957-04-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "葛优",
+  "zh_lang": "zh-hans",
+  "en": "Ge You",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q716064",
+  "sl": 18,
+  "birth_raw": "1962-11-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈可辛",
+  "zh_lang": "zh-hans",
+  "en": "Peter Chan",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13235160",
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q33999",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q283933",
+  "sl": 18,
+  "birth_raw": "1968-11-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "乔红",
+  "zh_lang": "zh-hans",
+  "en": "Qiao Hong",
+  "pob": "Q11746",
+  "pob_label": "武汉市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13382519"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1365862",
+  "sl": 18,
+  "birth_raw": "1957-08-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "许海峰",
+  "zh_lang": "zh-hans",
+  "en": "Xu Haifeng",
+  "pob": "Q68814",
+  "pob_label": "漳州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q17486376"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q531685",
+  "sl": 18,
+  "birth_raw": "1979-08-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "田亮",
+  "zh_lang": "zh-hans",
+  "en": "Tian Liang",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q16004431",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q712230",
+  "sl": 18,
+  "birth_raw": "1968-08-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "区楚良",
+  "zh_lang": "zh-hans",
+  "en": "Ou Chuliang",
+  "pob": "Q16572",
+  "pob_label": "广州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q628099",
+   "Q937857"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4169040",
+  "sl": 17,
+  "birth_raw": "1961-03-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "段永平",
+  "zh_lang": "zh-hans",
+  "en": "Duan Yongping",
+  "pob": "Q171943",
+  "pob_label": "南昌市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q43845",
+   "Q81096"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2466915",
+  "sl": 17,
+  "birth_raw": "1957-09-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "铁凝",
+  "zh_lang": "zh-hans",
+  "en": "Tie Ning",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180",
+   "Q49757",
+   "Q82955"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q2495376",
+  "sl": 17,
+  "birth_raw": "1958-11-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "严歌苓",
+  "zh_lang": "zh-hans",
+  "en": "Geling Yan",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1930187",
+   "Q28389",
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q26470186",
+  "sl": 17,
+  "birth_raw": "1984-07-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "郝景芳",
+  "zh_lang": "zh-hans",
+  "en": "Hao Jingfang",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11774202",
+   "Q169470",
+   "Q188094",
+   "Q18844224",
+   "Q36180",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4978418",
+  "sl": 17,
+  "birth_raw": "1952-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "舒婷",
+  "zh_lang": "zh-hans",
+  "en": "Shu Ting",
+  "pob": "Q128883",
+  "pob_label": "晋江市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180",
+   "Q49757",
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q705995",
+  "sl": 17,
+  "birth_raw": "1957-10-09T00:00:00Z",
+  "death_raw": null,
+  "zh": "关锦鹏",
+  "zh_lang": "zh-hans",
+  "en": "Stanley Kwan",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2526255",
+   "Q28389",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q423313",
+  "sl": 17,
+  "birth_raw": "1965-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "娄烨",
+  "zh_lang": "zh-hans",
+  "en": "Lou Ye",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2526255",
+   "Q28389",
+   "Q3282637"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q707329",
+  "sl": 17,
+  "birth_raw": "1964-02-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "刘青云",
+  "zh_lang": "zh-hans",
+  "en": "Sean Lau",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q715330",
+  "sl": 17,
+  "birth_raw": "1960-04-04T00:00:00Z",
+  "death_raw": null,
+  "zh": "刘伟强",
+  "zh_lang": "zh-hans",
+  "en": "Andrew Lau",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q222344",
+   "Q2526255",
+   "Q3282637",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8986791",
+  "sl": 17,
+  "birth_raw": "1974-02-14T00:00:00Z",
+  "death_raw": null,
+  "zh": "廖凡",
+  "zh_lang": "zh-hans",
+  "en": "Liao Fan",
+  "pob": "Q174091",
+  "pob_label": "长沙市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q2259451",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9089681",
+  "sl": 17,
+  "birth_raw": "1996-01-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "周琦",
+  "zh_lang": "zh-hans",
+  "en": "Zhou Qi",
+  "pob": "Q404362",
+  "pob_label": "新乡市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q272453",
+  "sl": 17,
+  "birth_raw": "1983-01-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "李妮娜",
+  "zh_lang": "zh-hans",
+  "en": "Li Nina",
+  "pob": "Q75091",
+  "pob_label": "本溪市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q18617021"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2714116",
+  "sl": 17,
+  "birth_raw": "1972-07-30T00:00:00Z",
+  "death_raw": null,
+  "zh": "宿茂臻",
+  "zh_lang": "zh-hans",
+  "en": "Su Maozhen",
+  "pob": "Q170322",
+  "pob_label": "青岛市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q628099",
+   "Q937857"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q272313",
+  "sl": 17,
+  "birth_raw": "1979-01-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "孙英杰",
+  "zh_lang": "zh-hans",
+  "en": "Sun Yingjie",
+  "pob": "Q1363539",
+  "pob_label": "苏家屯区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13382460",
+   "Q4439155"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q434474",
+  "sl": 17,
+  "birth_raw": "1973-12-24T00:00:00Z",
+  "death_raw": null,
+  "zh": "刘东",
+  "zh_lang": "zh-hans",
+  "en": "Liu Dong",
+  "pob": "Q43934",
+  "pob_label": "辽宁省",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11513337"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q707246",
+  "sl": 17,
+  "birth_raw": "1896-04-03T00:00:00Z",
+  "death_raw": "1943-09-27T00:00:00Z",
+  "zh": "毛泽民",
+  "zh_lang": "zh-hans",
+  "en": "Mao Zemin",
+  "pob": "Q215755",
+  "pob_label": "湘潭市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q4170654",
+  "sl": 16,
+  "birth_raw": "1956-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "董明珠",
+  "zh_lang": "zh-hans",
+  "en": "Dong Mingzhu",
+  "pob": "Q16666",
+  "pob_label": "南京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q8991047",
+  "sl": 16,
+  "birth_raw": "1973-03-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "刘强东",
+  "zh_lang": "zh-hans",
+  "en": "Liu Qiangdong",
+  "pob": "Q57787",
+  "pob_label": "宿迁市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q43845"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q713478",
+  "sl": 16,
+  "birth_raw": "1952-02-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "贾平凹",
+  "zh_lang": "zh-hans",
+  "en": "Jia Pingwa",
+  "pob": "Q972615",
+  "pob_label": "丹凤县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q6852590",
+  "sl": 16,
+  "birth_raw": "1884-06-24T00:00:00Z",
+  "death_raw": "1919-11-20T00:00:00Z",
+  "zh": "刘师培",
+  "zh_lang": "zh-hans",
+  "en": "Liu Shipei",
+  "pob": "Q1375588",
+  "pob_label": "仪征市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q8733"
+  ],
+  "cod": [
+   "結核病",
+   "结核",
+   "结核病"
+  ],
+  "occ": [
+   "Q11499147",
+   "Q121594",
+   "Q13418253",
+   "Q201788",
+   "Q4964182",
+   "Q6051619",
+   "Q860918"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q709248",
+  "sl": 16,
+  "birth_raw": "1952-05-13T00:00:00Z",
+  "death_raw": "1997-04-11T00:00:00Z",
+  "zh": "王小波",
+  "zh_lang": "zh-hans",
+  "en": "Wang Xiaobo",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "心肌梗死"
+  ],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q1381667",
+  "sl": 16,
+  "birth_raw": "1956-09-24T00:00:00Z",
+  "death_raw": "1993-10-08T00:00:00Z",
+  "zh": "顾城",
+  "zh_lang": "zh-hans",
+  "en": "Gu Cheng",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "吊死"
+  ],
+  "occ": [
+   "Q49757"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q453321",
+  "sl": 16,
+  "birth_raw": "1954-03-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "王安忆",
+  "zh_lang": "zh-hans",
+  "en": "Wang Anyi",
+  "pob": "Q16666",
+  "pob_label": "南京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11774202",
+   "Q28389",
+   "Q333634",
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q930462",
+  "sl": 16,
+  "birth_raw": "1957-12-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "蔡国强",
+  "zh_lang": "zh-hans",
+  "en": "Cai Guo-Qiang",
+  "pob": "Q68695",
+  "pob_label": "泉州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q10774753",
+   "Q1281618",
+   "Q15296811",
+   "Q18074503",
+   "Q21477194",
+   "Q33231",
+   "Q483501",
+   "Q59927146"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1349386",
+  "sl": 16,
+  "birth_raw": "1923-07-28T00:00:00Z",
+  "death_raw": "2019-10-25T00:00:00Z",
+  "zh": "周文中",
+  "zh_lang": "zh-hans",
+  "en": "Chou Wen-chung",
+  "pob": "Q210493",
+  "pob_label": "烟台市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q48935983",
+  "sl": 16,
+  "birth_raw": "1992-09-29T00:00:00Z",
+  "death_raw": null,
+  "zh": "周深",
+  "zh_lang": "zh-hans",
+  "en": "Zhou Shen",
+  "pob": "Q194531",
+  "pob_label": "邵陽市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q41446414",
+  "sl": 16,
+  "birth_raw": "1997-04-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "常昊",
+  "zh_lang": "zh-hans",
+  "en": "Chang Hao",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10843402",
+   "Q18715859"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q704291",
+  "sl": 16,
+  "birth_raw": "1961-12-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "吴镇宇",
+  "zh_lang": "zh-hans",
+  "en": "Francis Ng",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q2405480",
+   "Q2526255",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q197616",
+  "sl": 16,
+  "birth_raw": "1967-03-07T00:00:00Z",
+  "death_raw": null,
+  "zh": "郑海霞",
+  "zh_lang": "zh-hans",
+  "en": "Zheng Haixia",
+  "pob": "Q197538",
+  "pob_label": "柘城县",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q715405",
+  "sl": 16,
+  "birth_raw": "1896-12-26T00:00:00Z",
+  "death_raw": "1998-05-03T00:00:00Z",
+  "zh": "薛岳",
+  "zh_lang": "zh-hans",
+  "en": "Xue Yue",
+  "pob": "Q1023909",
+  "pob_label": "乐昌市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q47064",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q709049",
+  "sl": 15,
+  "birth_raw": "1874-10-21T00:00:00Z",
+  "death_raw": "1961-08-12T00:00:00Z",
+  "zh": "陈嘉庚",
+  "zh_lang": "zh-hans",
+  "en": "Tan Kah Kee",
+  "pob": "Q974546",
+  "pob_label": "集美区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q334",
+   "Q833"
+  ],
+  "cod": [],
+  "occ": [
+   "Q12362622",
+   "Q131524",
+   "Q215536"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q704575",
+  "sl": 15,
+  "birth_raw": "1904-01-19T00:00:00Z",
+  "death_raw": "1982-09-18T00:00:00Z",
+  "zh": "裴文中",
+  "zh_lang": "zh-hans",
+  "en": "Pei Wenzhong",
+  "pob": "Q1332204",
+  "pob_label": "丰南区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1662561",
+   "Q21272406"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q688508",
+  "sl": 15,
+  "birth_raw": "1953-08-17T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈竺",
+  "zh_lang": "zh-hans",
+  "en": "Chen Zhu",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q15839206",
+   "Q1622272",
+   "Q3126128",
+   "Q3144914",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q327407",
+  "sl": 15,
+  "birth_raw": "1964-01-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "毕飞宇",
+  "zh_lang": "zh-hans",
+  "en": "Bi Feiyu",
+  "pob": "Q1028116",
+  "pob_label": "兴化市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1930187",
+   "Q28389",
+   "Q36180",
+   "Q4263842"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q686867",
+  "sl": 15,
+  "birth_raw": "1983-06-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "郭敬明",
+  "zh_lang": "zh-hans",
+  "en": "Guo Jingming",
+  "pob": "Q29015",
+  "pob_label": "自贡市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q36180",
+   "Q43845",
+   "Q4853732"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1526764",
+  "sl": 15,
+  "birth_raw": "1951-08-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈其钢",
+  "zh_lang": "zh-hans",
+  "en": "Qigang Chen",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q142",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2490358",
+   "Q2675537",
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q463835",
+  "sl": 15,
+  "birth_raw": "1971-09-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "韩红",
+  "zh_lang": "zh-hans",
+  "en": "Han Hong",
+  "pob": "Q778120",
+  "pob_label": "卡若区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q12362622",
+   "Q177220",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q708923",
+  "sl": 15,
+  "birth_raw": "1967-11-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "那英",
+  "zh_lang": "zh-hans",
+  "en": "Na Ying",
+  "pob": "Q11720",
+  "pob_label": "沈阳市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q16262307",
+  "sl": 15,
+  "birth_raw": "1997-08-02T00:00:00Z",
+  "death_raw": null,
+  "zh": "柯洁",
+  "zh_lang": "zh-hans",
+  "en": "Ke Jie",
+  "pob": "Q58294",
+  "pob_label": "丽水市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3186699"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q716018",
+  "sl": 15,
+  "birth_raw": "1957-12-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "顾长卫",
+  "zh_lang": "zh-hans",
+  "en": "Gu Changwei",
+  "pob": "Q5826",
+  "pob_label": "西安市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q222344",
+   "Q2526255"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1392003",
+  "sl": 15,
+  "birth_raw": "1964-03-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "江嘉良",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Jialiang",
+  "pob": "Q59223",
+  "pob_label": "中山市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13382519"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q702939",
+  "sl": 15,
+  "birth_raw": "1975-10-15T00:00:00Z",
+  "death_raw": null,
+  "zh": "李佳军",
+  "zh_lang": "zh-hans",
+  "en": "Li Jiajun",
+  "pob": "Q92161",
+  "pob_label": "长春市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q18200514"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2025272",
+  "sl": 15,
+  "birth_raw": "1990-07-11T00:00:00Z",
+  "death_raw": null,
+  "zh": "谢文骏",
+  "zh_lang": "zh-hans",
+  "en": "Xie Wenjun",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11513337",
+   "Q13724897"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q795292",
+  "sl": 15,
+  "birth_raw": "1890-01-08T00:00:00Z",
+  "death_raw": "1947-03-17T00:00:00Z",
+  "zh": "太虚法师",
+  "zh_lang": "zh-hans",
+  "en": "Taixu",
+  "pob": "Q286266",
+  "pob_label": "海宁市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q19829980",
+   "Q36180",
+   "Q733786",
+   "Q854997"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q55846513",
+  "sl": 14,
+  "birth_raw": "1980-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "黄峥",
+  "zh_lang": "zh-hans",
+  "en": "Colin Huang",
+  "pob": "Q4970",
+  "pob_label": "杭州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q706370",
+  "sl": 14,
+  "birth_raw": "1958-05-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "刘震云",
+  "zh_lang": "zh-hans",
+  "en": "Liu Zhenyun",
+  "pob": "Q1198603",
+  "pob_label": "延津县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1930187",
+   "Q28389",
+   "Q36180"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q711965",
+  "sl": 14,
+  "birth_raw": "1962-06-10T00:00:00Z",
+  "death_raw": "1993-06-30T00:00:00Z",
+  "zh": "黄家驹",
+  "zh_lang": "zh-hans",
+  "en": "Wong Ka-Kui",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923"
+  ],
+  "cod": [
+   "脑内出血",
+   "腦出血"
+  ],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q716849",
+  "sl": 14,
+  "birth_raw": "1966-08-13T00:00:00Z",
+  "death_raw": null,
+  "zh": "宋祖英",
+  "zh_lang": "zh-hans",
+  "en": "Song Zuying",
+  "pob": "Q1199697",
+  "pob_label": "古丈县",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q7682154",
+  "sl": 14,
+  "birth_raw": "1982-10-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "谭维维",
+  "zh_lang": "zh-hans",
+  "en": "Tan Weiwei",
+  "pob": "Q19770",
+  "pob_label": "四川省",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q717442",
+  "sl": 14,
+  "birth_raw": "1955-04-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈道明",
+  "zh_lang": "zh-hans",
+  "en": "Chen Daoming",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8924905",
+  "sl": 14,
+  "birth_raw": "1984-03-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "白百何",
+  "zh_lang": "zh-hans",
+  "en": "Bai Baihe",
+  "pob": "Q170322",
+  "pob_label": "青岛市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q5278137",
+  "sl": 13,
+  "birth_raw": "1971-10-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "丁磊",
+  "zh_lang": "zh-hans",
+  "en": "Ding Lei",
+  "pob": "Q42780",
+  "pob_label": "宁波市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q16478",
+  "sl": 13,
+  "birth_raw": "1966-08-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "王小云",
+  "zh_lang": "zh-hans",
+  "en": "Wang Xiaoyun",
+  "pob": "Q198184",
+  "pob_label": "诸城市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q15442776",
+   "Q170790",
+   "Q82594"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q28413780",
+  "sl": 13,
+  "birth_raw": "1977-11-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "颜宁",
+  "zh_lang": "zh-hans",
+  "en": "Nieng Yan",
+  "pob": "Q197392",
+  "pob_label": "章丘区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q84505215"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q926385",
+  "sl": 13,
+  "birth_raw": "1964-08-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "格非",
+  "zh_lang": "zh-hans",
+  "en": "Ge Fei",
+  "pob": "Q16963",
+  "pob_label": "江苏省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q708686",
+  "sl": 13,
+  "birth_raw": "1958-07-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "李宗盛",
+  "zh_lang": "zh-hans",
+  "en": "Jonathan Lee",
+  "pob": "Q1867",
+  "pob_label": "台北市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q183945",
+   "Q488205"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q718123",
+  "sl": 13,
+  "birth_raw": "1958-09-07T00:00:00Z",
+  "death_raw": "1993-10-25T00:00:00Z",
+  "zh": "陈百强",
+  "zh_lang": "zh-hans",
+  "en": "Danny Chan",
+  "pob": "Q7270465",
+  "pob_label": "瑪麗醫院",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q13590141",
+   "Q177220",
+   "Q33999",
+   "Q55960555",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6125695",
+  "sl": 13,
+  "birth_raw": "1950-11-17T00:00:00Z",
+  "death_raw": null,
+  "zh": "张婉婷",
+  "zh_lang": "zh-hans",
+  "en": "Mabel Cheung",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q33999",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q19825407",
+  "sl": 13,
+  "birth_raw": "1962-08-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "尹力",
+  "zh_lang": "zh-hans",
+  "en": "Yin Li",
+  "pob": "Q373461",
+  "pob_label": "临邑县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q377593",
+  "sl": 13,
+  "birth_raw": "1969-06-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "蒋雯丽",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Wenli",
+  "pob": "Q817201",
+  "pob_label": "蚌山区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q33999",
+   "Q47541952"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q893129",
+  "sl": 13,
+  "birth_raw": "1972-04-18T00:00:00Z",
+  "death_raw": null,
+  "zh": "徐峥",
+  "zh_lang": "zh-hans",
+  "en": "Xu Zheng",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q13235160",
+   "Q2526255",
+   "Q3282637",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q7967359",
+  "sl": 13,
+  "birth_raw": "1984-05-29T00:00:00Z",
+  "death_raw": null,
+  "zh": "王宝强",
+  "zh_lang": "zh-hans",
+  "en": "Wang Baoqiang",
+  "pob": "Q1196463",
+  "pob_label": "南和区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q10800557",
+   "Q245068",
+   "Q2526255",
+   "Q28389",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q706446",
+  "sl": 13,
+  "birth_raw": "1980-03-31T00:00:00Z",
+  "death_raw": null,
+  "zh": "王建民",
+  "zh_lang": "zh-hans",
+  "en": "Wang Chien-ming",
+  "pob": "Q140631",
+  "pob_label": "台南市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364",
+   "Q865935"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q715431",
+  "sl": 13,
+  "birth_raw": "1983-01-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈楠",
+  "zh_lang": "zh-hans",
+  "en": "Chen Nan",
+  "pob": "Q170322",
+  "pob_label": "青岛市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q3048184",
+  "sl": 13,
+  "birth_raw": "1982-01-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "史冬鹏",
+  "zh_lang": "zh-hans",
+  "en": "Shi Dongpeng",
+  "pob": "Q58584",
+  "pob_label": "保定市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11513337"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q837331",
+  "sl": 13,
+  "birth_raw": "1895-03-30T00:00:00Z",
+  "death_raw": "1931-08-04T00:00:00Z",
+  "zh": "蔡和森",
+  "zh_lang": "zh-hans",
+  "en": "Cai Hesen",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3242115",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q2458494",
+  "sl": 12,
+  "birth_raw": "1950-12-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "徐立之",
+  "zh_lang": "zh-hans",
+  "en": "Tsui Lap-chee",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q3126128"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q419112",
+  "sl": 12,
+  "birth_raw": "1887-01-01T00:00:00Z",
+  "death_raw": "1939-01-17T00:00:00Z",
+  "zh": "钱玄同",
+  "zh_lang": "zh-hans",
+  "en": "Qian Xuantong",
+  "pob": "Q16967",
+  "pob_label": "浙江省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q14467526",
+   "Q1622272",
+   "Q860918"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q716800",
+  "sl": 12,
+  "birth_raw": "1953-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "韩少功",
+  "zh_lang": "zh-hans",
+  "en": "Han Shaogong",
+  "pob": "Q174091",
+  "pob_label": "长沙市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q333634",
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2203451",
+  "sl": 12,
+  "birth_raw": "1955-12-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "盛宗亮",
+  "zh_lang": "zh-hans",
+  "en": "Bright Sheng",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q14915627",
+   "Q158852",
+   "Q36834",
+   "Q486748"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2357659",
+  "sl": 12,
+  "birth_raw": "1954-07-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "罗大佑",
+  "zh_lang": "zh-hans",
+  "en": "Lo Ta-yu",
+  "pob": "Q56283112",
+  "pob_label": "臺北市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30",
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q36834",
+   "Q39631",
+   "Q488205",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q707349",
+  "sl": 12,
+  "birth_raw": "1966-06-07T00:00:00Z",
+  "death_raw": "1997-11-12T00:00:00Z",
+  "zh": "张雨生",
+  "zh_lang": "zh-hans",
+  "en": "Chang Yu-sheng",
+  "pob": "Q865",
+  "pob_label": "中华民国",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [
+   "交通事故"
+  ],
+  "occ": [
+   "Q177220",
+   "Q55960555",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6653800",
+  "sl": 12,
+  "birth_raw": "1959-04-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "六小龄童",
+  "zh_lang": "zh-hans",
+  "en": "Liu Xiao Ling Tong",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q10800557",
+   "Q2259451",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1856626",
+  "sl": 12,
+  "birth_raw": "1971-02-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "陆川",
+  "zh_lang": "zh-hans",
+  "en": "Lu Chuan",
+  "pob": "Q991171",
+  "pob_label": "奎屯市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4707732",
+  "sl": 12,
+  "birth_raw": "1973-09-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "彭浩翔",
+  "zh_lang": "zh-hans",
+  "en": "Pang Ho-cheung",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q33999",
+   "Q36180",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q704130",
+  "sl": 12,
+  "birth_raw": "1974-08-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "黄渤",
+  "zh_lang": "zh-hans",
+  "en": "Huang Bo",
+  "pob": "Q170322",
+  "pob_label": "青岛市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q177220",
+   "Q2405480",
+   "Q2526255",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q704612",
+  "sl": 12,
+  "birth_raw": "1954-06-14T00:00:00Z",
+  "death_raw": null,
+  "zh": "黄建新",
+  "zh_lang": "zh-hans",
+  "en": "Huang Jianxin",
+  "pob": "Q5826",
+  "pob_label": "西安市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3455803",
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q1025814",
+  "sl": 12,
+  "birth_raw": "1961-09-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "蔡振华",
+  "zh_lang": "zh-hans",
+  "en": "Cai Zhenhua",
+  "pob": "Q42651",
+  "pob_label": "无锡市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13382519",
+   "Q2066131"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q708047",
+  "sl": 12,
+  "birth_raw": "1977-10-28T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈金锋",
+  "zh_lang": "zh-hans",
+  "en": "Chen Chin-feng",
+  "pob": "Q477601",
+  "pob_label": "台南县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q698079",
+  "sl": 12,
+  "birth_raw": "1893-01-09T00:00:00Z",
+  "death_raw": "1987-01-17T00:00:00Z",
+  "zh": "顾祝同",
+  "zh_lang": "zh-hans",
+  "en": "Gu Zhutong",
+  "pob": "Q937314",
+  "pob_label": "涟水县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q47064",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q715841",
+  "sl": 12,
+  "birth_raw": "1893-11-26T00:00:00Z",
+  "death_raw": "1949-09-06T00:00:00Z",
+  "zh": "杨虎城",
+  "zh_lang": "zh-hans",
+  "en": "Yang Hucheng",
+  "pob": "Q1201065",
+  "pob_label": "蒲城县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q189290"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q709875",
+  "sl": 11,
+  "birth_raw": "1941-02-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "朱经武",
+  "zh_lang": "zh-hans",
+  "en": "Chu Ching-wu",
+  "pob": "Q174091",
+  "pob_label": "长沙市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q169470",
+   "Q329455"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2546985",
+  "sl": 11,
+  "birth_raw": "1918-11-10T00:00:00Z",
+  "death_raw": "1991-09-23T00:00:00Z",
+  "zh": "包玉刚",
+  "zh_lang": "zh-hans",
+  "en": "Yue-Kong Pao",
+  "pob": "Q197712",
+  "pob_label": "镇海区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q145",
+   "Q174193"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q329455",
+   "Q43845",
+   "Q500251"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q2280104",
+  "sl": 11,
+  "birth_raw": "1963-02-15T00:00:00Z",
+  "death_raw": "2018-12-01T00:00:00Z",
+  "zh": "张首晟",
+  "zh_lang": "zh-hans",
+  "en": "Shoucheng Zhang",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q121594",
+   "Q1622272",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q2863499",
+  "sl": 11,
+  "birth_raw": "1958-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "张晓刚",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Xiaogang",
+  "pob": "Q182852",
+  "pob_label": "昆明市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q1925963",
+   "Q483501"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q697761",
+  "sl": 11,
+  "birth_raw": "1886-01-20T00:00:00Z",
+  "death_raw": "1964-06-19T00:00:00Z",
+  "zh": "蒋梦麟",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Menglin",
+  "pob": "Q1011201",
+  "pob_label": "余姚市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "肝癌"
+  ],
+  "occ": [
+   "Q21281706",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q2400919",
+  "sl": 11,
+  "birth_raw": "1969-02-18T00:00:00Z",
+  "death_raw": null,
+  "zh": "孙楠",
+  "zh_lang": "zh-hans",
+  "en": "Sun Nan",
+  "pob": "Q74881",
+  "pob_label": "大連市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q64814",
+  "sl": 11,
+  "birth_raw": "1969-10-14T00:00:00Z",
+  "death_raw": null,
+  "zh": "窦唯",
+  "zh_lang": "zh-hans",
+  "en": "Dou Wei",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q36834",
+   "Q49757",
+   "Q55960555",
+   "Q639669",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q61745930",
+  "sl": 11,
+  "birth_raw": "1970-02-14T00:00:00Z",
+  "death_raw": null,
+  "zh": "咏梅",
+  "zh_lang": "zh-hans",
+  "en": "Yong Mei",
+  "pob": "Q535534",
+  "pob_label": "呼和浩特市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4707232",
+  "sl": 11,
+  "birth_raw": "1965-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "麦兆辉",
+  "zh_lang": "zh-hans",
+  "en": "Alan Mak",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q33999",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2626054",
+  "sl": 11,
+  "birth_raw": "1981-06-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "苗立杰",
+  "zh_lang": "zh-hans",
+  "en": "Miao Lijie",
+  "pob": "Q42956",
+  "pob_label": "哈尔滨市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q715844",
+  "sl": 11,
+  "birth_raw": "1896-09-10T00:00:00Z",
+  "death_raw": "1946-04-08T00:00:00Z",
+  "zh": "叶挺",
+  "zh_lang": "zh-hans",
+  "en": "Ye Ting",
+  "pob": "Q614902",
+  "pob_label": "惠阳区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q189290"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q706851",
+  "sl": 11,
+  "birth_raw": "1891-08-11T00:00:00Z",
+  "death_raw": "1940-05-16T00:00:00Z",
+  "zh": "张自忠",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Zizhong",
+  "pob": "Q1207099",
+  "pob_label": "临清市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q189290",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q708040",
+  "sl": 11,
+  "birth_raw": "1985-07-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈伟殷",
+  "zh_lang": "zh-hans",
+  "en": "Wei-Yin Chen",
+  "pob": "Q181557",
+  "pob_label": "高雄市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9309270",
+  "sl": 10,
+  "birth_raw": "1970-03-11T00:00:00Z",
+  "death_raw": null,
+  "zh": "潘建伟",
+  "zh_lang": "zh-hans",
+  "en": "Pan Jianwei",
+  "pob": "Q1023774",
+  "pob_label": "东阳市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1650915",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8460063",
+  "sl": 10,
+  "birth_raw": "1964-03-24T00:00:00Z",
+  "death_raw": "1989-03-26T00:00:00Z",
+  "zh": "海子",
+  "zh_lang": "zh-hans",
+  "en": "Hai Zi",
+  "pob": "Q1335623",
+  "pob_label": "怀宁县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "卧轨自尽",
+   "鐵路自殺"
+  ],
+  "occ": [
+   "Q1622272",
+   "Q36180",
+   "Q49757"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q1017184",
+  "sl": 10,
+  "birth_raw": "1922-03-26T00:00:00Z",
+  "death_raw": "2011-02-19T00:00:00Z",
+  "zh": "袁雪芬",
+  "zh_lang": "zh-hans",
+  "en": "Yuan Xuefen",
+  "pob": "Q1023802",
+  "pob_label": "嵊州市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819",
+   "Q33999",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q7967432",
+  "sl": 10,
+  "birth_raw": "1971-06-29T00:00:00Z",
+  "death_raw": null,
+  "zh": "汪峰",
+  "zh_lang": "zh-hans",
+  "en": "Wang Feng",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q36834",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q549042",
+  "sl": 10,
+  "birth_raw": "1957-10-01T00:00:00Z",
+  "death_raw": "2023-01-10T00:00:00Z",
+  "zh": "何平",
+  "zh_lang": "zh-hans",
+  "en": "He Ping",
+  "pob": "Q72778",
+  "pob_label": "太原市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "心肌梗死"
+  ],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3455803"
+  ],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q354554",
+  "sl": 10,
+  "birth_raw": "1977-09-09T00:00:00Z",
+  "death_raw": null,
+  "zh": "宁浩",
+  "zh_lang": "zh-hans",
+  "en": "Ning Hao",
+  "pob": "Q72778",
+  "pob_label": "太原市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q2526255",
+   "Q28389"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2598356",
+  "sl": 10,
+  "birth_raw": "1952-08-17T00:00:00Z",
+  "death_raw": "2026-01-14T00:00:00Z",
+  "zh": "聂卫平",
+  "zh_lang": "zh-hans",
+  "en": "Nie Weiping",
+  "pob": "Q1362440",
+  "pob_label": "深州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q18437198",
+   "Q3186699"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q5442170",
+  "sl": 10,
+  "birth_raw": "1968-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "庄文强",
+  "zh_lang": "zh-hans",
+  "en": "Felix Chong",
+  "pob": "Q1054923",
+  "pob_label": "英屬香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q33999",
+   "Q36180",
+   "Q69423232"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q6170442",
+  "sl": 10,
+  "birth_raw": "1977-10-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "袁泉",
+  "zh_lang": "zh-hans",
+  "en": "Yuan Quan",
+  "pob": "Q46862",
+  "pob_label": "湖北省",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2220909",
+  "sl": 9,
+  "birth_raw": "1912-09-28T00:00:00Z",
+  "death_raw": "1982-04-15T00:00:00Z",
+  "zh": "董浩云",
+  "zh_lang": "zh-hans",
+  "en": "Tung Chao Yung",
+  "pob": "Q42780",
+  "pob_label": "宁波市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923",
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q500251"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q5278144",
+  "sl": 9,
+  "birth_raw": "1887-03-20T00:00:00Z",
+  "death_raw": "1936-01-05T00:00:00Z",
+  "zh": "丁文江",
+  "zh_lang": "zh-hans",
+  "en": "Ding Wenjiang",
+  "pob": "Q1365433",
+  "pob_label": "泰兴市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q3621491",
+   "Q520549"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q85879724",
+  "sl": 9,
+  "birth_raw": "1969-08-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "张文宏",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Wenhong",
+  "pob": "Q713357",
+  "pob_label": "瑞安市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q12765408",
+   "Q1650915",
+   "Q39631"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q837986",
+  "sl": 9,
+  "birth_raw": "1912-03-14T00:00:00Z",
+  "death_raw": "1940-06-28T00:00:00Z",
+  "zh": "穆时英",
+  "zh_lang": "zh-hans",
+  "en": "Mu Shiying",
+  "pob": "Q706161",
+  "pob_label": "慈溪市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8939649",
+  "sl": 9,
+  "birth_raw": "1964-02-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "迟子建",
+  "zh_lang": "zh-hans",
+  "en": "Chi Zijian",
+  "pob": "Q163094",
+  "pob_label": "漠河市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180",
+   "Q6625963"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q8069057",
+  "sl": 9,
+  "birth_raw": "1964-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "曾梵志",
+  "zh_lang": "zh-hans",
+  "en": "Zeng Fanzhi",
+  "pob": "Q11746",
+  "pob_label": "武汉市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q483501",
+   "Q674426"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q1377547",
+  "sl": 9,
+  "birth_raw": "1955-09-23T00:00:00Z",
+  "death_raw": null,
+  "zh": "叶小钢",
+  "zh_lang": "zh-hans",
+  "en": "Ye Xiaogang",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q16145150",
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8045127",
+  "sl": 9,
+  "birth_raw": "1968-07-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "许巍",
+  "zh_lang": "zh-hans",
+  "en": "Xu Wei",
+  "pob": "Q5826",
+  "pob_label": "西安市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q488205",
+   "Q855091"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q1186674",
+  "sl": 9,
+  "birth_raw": "1983-02-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "古力",
+  "zh_lang": "zh-hans",
+  "en": "Gu Li",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3186699"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q60994063",
+  "sl": 9,
+  "birth_raw": "1973-02-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "王景春",
+  "zh_lang": "zh-hans",
+  "en": "Wang Jingchun",
+  "pob": "Q434924",
+  "pob_label": "阿勒泰市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q13235160",
+   "Q33999"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q8940826",
+  "sl": 9,
+  "birth_raw": "1977-03-09T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈数",
+  "zh_lang": "zh-hans",
+  "en": "Chen Shu",
+  "pob": "Q71204",
+  "pob_label": "黃石市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8966318",
+  "sl": 9,
+  "birth_raw": "1978-01-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "海清",
+  "zh_lang": "zh-hans",
+  "en": "Hai Qing",
+  "pob": "Q1337456",
+  "pob_label": "鼓楼区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2213172",
+  "sl": 9,
+  "birth_raw": "1955-02-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "巴特尔",
+  "zh_lang": "zh-hans",
+  "en": "Bagatur",
+  "pob": "Q1027319",
+  "pob_label": "康平县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q835862",
+  "sl": 9,
+  "birth_raw": "1899-08-21T00:00:00Z",
+  "death_raw": "1935-08-06T00:00:00Z",
+  "zh": "方志敏",
+  "zh_lang": "zh-hans",
+  "en": "Fang Zhimin",
+  "pob": "Q611478",
+  "pob_label": "弋阳县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "枪伤",
+   "槍傷"
+  ],
+  "occ": [
+   "Q82955",
+   "Q931260"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8070584",
+  "sl": 9,
+  "birth_raw": "1905-10-25T00:00:00Z",
+  "death_raw": "1936-08-02T00:00:00Z",
+  "zh": "赵一曼",
+  "zh_lang": "zh-hans",
+  "en": "Zhao Yiman",
+  "pob": "Q1200280",
+  "pob_label": "叙州区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "枪伤",
+   "槍傷"
+  ],
+  "occ": [
+   "Q1397808",
+   "Q212948"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q462450",
+  "sl": 9,
+  "birth_raw": "1977-02-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "董艳梅",
+  "zh_lang": "zh-hans",
+  "en": "Dong Yanmei",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q11513337"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4537814",
+  "sl": 9,
+  "birth_raw": "1905-02-13T00:00:00Z",
+  "death_raw": "1940-02-23T00:00:00Z",
+  "zh": "杨靖宇",
+  "zh_lang": "zh-hans",
+  "en": "Yang Jingyu",
+  "pob": "Q137578",
+  "pob_label": "确山县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1397808",
+   "Q1402561",
+   "Q212948"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q848716",
+  "sl": 8,
+  "birth_raw": "1951-01-04T00:00:00Z",
+  "death_raw": "2010-12-31T00:00:00Z",
+  "zh": "史铁生",
+  "zh_lang": "zh-hans",
+  "en": "Shi Tiesheng",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "脑内出血",
+   "腦出血"
+  ],
+  "occ": [
+   "Q36180",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q9334904",
+  "sl": 8,
+  "birth_raw": "1924-07-02T00:00:00Z",
+  "death_raw": "2024-11-24T00:00:00Z",
+  "zh": "叶嘉莹",
+  "zh_lang": "zh-hans",
+  "en": "Chia-ying Yeh",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199",
+   "Q16"
+  ],
+  "cod": [],
+  "occ": [
+   "Q15255771",
+   "Q1622272",
+   "Q17167049",
+   "Q36180",
+   "Q4263842",
+   "Q49757"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q468710",
+  "sl": 8,
+  "birth_raw": "1953-04-03T00:00:00Z",
+  "death_raw": null,
+  "zh": "甄妮",
+  "zh_lang": "zh-hans",
+  "en": "Jenny Tseng",
+  "pob": "Q3916279",
+  "pob_label": "葡屬澳門",
+  "gender": "Q6581072",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q177220",
+   "Q33999",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q696711",
+  "sl": 8,
+  "birth_raw": "1960-01-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "齐秦",
+  "zh_lang": "zh-hans",
+  "en": "Chyi Chin",
+  "pob": "Q245023",
+  "pob_label": "台中市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q488205",
+   "Q639669"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q698735",
+  "sl": 8,
+  "birth_raw": "1957-12-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "蔡琴",
+  "zh_lang": "zh-hans",
+  "en": "Tsai Chin",
+  "pob": "Q181557",
+  "pob_label": "高雄市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q177220",
+   "Q33999",
+   "Q55960555"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q6539189",
+  "sl": 8,
+  "birth_raw": "1954-02-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "李雪健",
+  "zh_lang": "zh-hans",
+  "en": "Li Xuejian",
+  "pob": "Q332753",
+  "pob_label": "菏泽市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2552168",
+  "sl": 8,
+  "birth_raw": "1954-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "冯小宁",
+  "zh_lang": "zh-hans",
+  "en": "Feng Xiaoning",
+  "pob": "Q5826",
+  "pob_label": "西安市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q222344",
+   "Q2526255",
+   "Q28389"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q3369535",
+  "sl": 8,
+  "birth_raw": "1958-01-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "霍建起",
+  "zh_lang": "zh-hans",
+  "en": "Huo Jianqi",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q4717351",
+  "sl": 8,
+  "birth_raw": "1952-08-19T00:00:00Z",
+  "death_raw": "2022-07-02T00:00:00Z",
+  "zh": "罗启锐",
+  "zh_lang": "zh-hans",
+  "en": "Alex Law",
+  "pob": "Q8646",
+  "pob_label": "香港",
+  "gender": "Q6581097",
+  "countries": [
+   "Q1054923"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9091890",
+  "sl": 8,
+  "birth_raw": "1978-02-17T00:00:00Z",
+  "death_raw": null,
+  "zh": "张译",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Yi",
+  "pob": "Q42956",
+  "pob_label": "哈尔滨市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2053461",
+  "sl": 8,
+  "birth_raw": "1979-01-29T00:00:00Z",
+  "death_raw": null,
+  "zh": "隋菲菲",
+  "zh_lang": "zh-hans",
+  "en": "Sui Feifei",
+  "pob": "Q170322",
+  "pob_label": "青岛市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3665646"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q7928841",
+  "sl": 8,
+  "birth_raw": "1905-03-15T00:00:00Z",
+  "death_raw": "1942-06-02T00:00:00Z",
+  "zh": "左权",
+  "zh_lang": "zh-hans",
+  "en": "Zuo Quan",
+  "pob": "Q604609",
+  "pob_label": "醴陵市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q189290"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6653943",
+  "sl": 8,
+  "birth_raw": "1903-10-04T00:00:00Z",
+  "death_raw": "1936-04-14T00:00:00Z",
+  "zh": "刘志丹",
+  "zh_lang": "zh-hans",
+  "en": "Liu Zhidan",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q189290",
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q715454",
+  "sl": 8,
+  "birth_raw": "1888-12-04T00:00:00Z",
+  "death_raw": "1952-02-29T00:00:00Z",
+  "zh": "郭泰祺",
+  "zh_lang": "zh-hans",
+  "en": "Quo Tai-chi",
+  "pob": "Q1367949",
+  "pob_label": "武穴市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q193391"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q837818",
+  "sl": 8,
+  "birth_raw": "1895-03-01T00:00:00Z",
+  "death_raw": "1931-11-29T00:00:00Z",
+  "zh": "邓演达",
+  "zh_lang": "zh-hans",
+  "en": "Deng Yanda",
+  "pob": "Q11069439",
+  "pob_label": "归善县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [
+   "枪伤",
+   "槍傷"
+  ],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8039002",
+  "sl": 8,
+  "birth_raw": "1893-01-26T00:00:00Z",
+  "death_raw": "1985-11-10T00:00:00Z",
+  "zh": "吴贻芳",
+  "zh_lang": "zh-hans",
+  "en": "Wu Yi-Fang",
+  "pob": "Q1014420",
+  "pob_label": "武昌区",
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q193391",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9338842",
+  "sl": 7,
+  "birth_raw": "1963-12-19T00:00:00Z",
+  "death_raw": null,
+  "zh": "薛其坤",
+  "zh_lang": "zh-hans",
+  "en": "Xue Qikun",
+  "pob": "Q1198263",
+  "pob_label": "蒙阴县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q122820165",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8045741",
+  "sl": 7,
+  "birth_raw": "1893-01-01T00:00:00Z",
+  "death_raw": "1990-01-17T00:00:00Z",
+  "zh": "晏阳初",
+  "zh_lang": "zh-hans",
+  "en": "Y. C. James Yen",
+  "pob": "Q178945",
+  "pob_label": "巴中市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q115793173",
+   "Q1231865",
+   "Q974144"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8053470",
+  "sl": 7,
+  "birth_raw": "1946-09-25T00:00:00Z",
+  "death_raw": null,
+  "zh": "亦舒",
+  "zh_lang": "zh-hans",
+  "en": "Yi Shu",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q1054923",
+   "Q16"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1930187",
+   "Q28389",
+   "Q4263842",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q947892",
+  "sl": 7,
+  "birth_raw": "1963-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "方力钧",
+  "zh_lang": "zh-hans",
+  "en": "Fang Lijun",
+  "pob": "Q21208",
+  "pob_label": "河北省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q11569986",
+   "Q1925963",
+   "Q21550489",
+   "Q3391743",
+   "Q483501"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q10284608",
+  "sl": 7,
+  "birth_raw": "1963-03-12T00:00:00Z",
+  "death_raw": null,
+  "zh": "戴玉强",
+  "zh_lang": "zh-hans",
+  "en": "Dai Yuqiang",
+  "pob": "Q151958",
+  "pob_label": "岳陽市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q2598392",
+  "sl": 7,
+  "birth_raw": "1964-08-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "马晓春",
+  "zh_lang": "zh-hans",
+  "en": "Ma Xiaochun",
+  "pob": "Q1023802",
+  "pob_label": "嵊州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3186699"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q21018157",
+  "sl": 7,
+  "birth_raw": "1979-10-23T00:00:00Z",
+  "death_raw": null,
+  "zh": "沈腾",
+  "zh_lang": "zh-hans",
+  "en": "Shen Teng",
+  "pob": "Q205922",
+  "pob_label": "齐齐哈尔市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q10800557",
+   "Q2526255",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8950627",
+  "sl": 7,
+  "birth_raw": "1973-05-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "段奕宏",
+  "zh_lang": "zh-hans",
+  "en": "Duan Yihong",
+  "pob": "Q866021",
+  "pob_label": "伊宁市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q197167",
+  "sl": 7,
+  "birth_raw": "1982-01-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "张丹",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Dan",
+  "pob": "Q148",
+  "pob_label": "中华人民共和国",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13141064"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q11075273",
+  "sl": 7,
+  "birth_raw": "1904-11-25T00:00:00Z",
+  "death_raw": "1942-05-26T00:00:00Z",
+  "zh": "戴安澜",
+  "zh_lang": "zh-hans",
+  "en": "Dai Anlan",
+  "pob": "Q1198193",
+  "pob_label": "无为市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q47064"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q707802",
+  "sl": 7,
+  "birth_raw": "1981-07-23T00:00:00Z",
+  "death_raw": null,
+  "zh": "郭泓志",
+  "zh_lang": "zh-hans",
+  "en": "Hong-Chih Kuo",
+  "pob": "Q140631",
+  "pob_label": "台南市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q6140162",
+  "sl": 7,
+  "birth_raw": "1982-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "林智胜",
+  "zh_lang": "zh-hans",
+  "en": "Lin Chih-Sheng",
+  "pob": "Q249904",
+  "pob_label": "臺東縣",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364",
+   "Q11336312"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4409130",
+  "sl": 7,
+  "birth_raw": "1889-12-29T00:00:00Z",
+  "death_raw": "1962-05-19T00:00:00Z",
+  "zh": "梅贻琦",
+  "zh_lang": "zh-hans",
+  "en": "Mei Yiqi",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q1555112",
+  "sl": 6,
+  "birth_raw": "1909-04-04T00:00:00Z",
+  "death_raw": "1968-12-05T00:00:00Z",
+  "zh": "郭永怀",
+  "zh_lang": "zh-hans",
+  "en": "Guo Yonghuai",
+  "pob": "Q1020474",
+  "pob_label": "荣成市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [
+   "航空器坠毁"
+  ],
+  "occ": [
+   "Q169470",
+   "Q81096"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q5925589",
+  "sl": 6,
+  "birth_raw": "1886-02-28T00:00:00Z",
+  "death_raw": "1935-10-08T00:00:00Z",
+  "zh": "黄侃",
+  "zh_lang": "zh-hans",
+  "en": "Huang Kan",
+  "pob": "Q30002",
+  "pob_label": "成都市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13418253",
+   "Q14467526",
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q5619629",
+  "sl": 6,
+  "birth_raw": "1956-02-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "郭文景",
+  "zh_lang": "zh-hans",
+  "en": "Guo Wenjing",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1259917",
+   "Q36834"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q7257208",
+  "sl": 6,
+  "birth_raw": "1953-07-31T00:00:00Z",
+  "death_raw": null,
+  "zh": "濮存昕",
+  "zh_lang": "zh-hans",
+  "en": "Pu Cunxin",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10798782",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q698645",
+  "sl": 6,
+  "birth_raw": "1892-10-29T00:00:00Z",
+  "death_raw": "1937-07-28T00:00:00Z",
+  "zh": "佟麟阁",
+  "zh_lang": "zh-hans",
+  "en": "Tong Linge",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q189290"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q6128164",
+  "sl": 6,
+  "birth_raw": "1978-08-06T00:00:00Z",
+  "death_raw": null,
+  "zh": "彭政闵",
+  "zh_lang": "zh-hans",
+  "en": "Peng Cheng-Min",
+  "pob": "Q181557",
+  "pob_label": "高雄市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10871364"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4307810",
+  "sl": 6,
+  "birth_raw": "0627-01-01T00:00:00Z",
+  "death_raw": "0688-10-15T00:00:00Z",
+  "zh": "李贞",
+  "zh_lang": "zh-hans",
+  "en": "Li Zhen",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q47064"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15913391",
+  "sl": 5,
+  "birth_raw": "1906-06-27T00:00:00Z",
+  "death_raw": "1968-05-05T00:00:00Z",
+  "zh": "邵洵美",
+  "zh_lang": "zh-hans",
+  "en": "Shao Xunmei",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q994300",
+  "sl": 5,
+  "birth_raw": "1966-05-02T00:00:00Z",
+  "death_raw": null,
+  "zh": "田震",
+  "zh_lang": "zh-hans",
+  "en": "Tian Zhen",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q712080",
+  "sl": 5,
+  "birth_raw": "1952-06-13T00:00:00Z",
+  "death_raw": null,
+  "zh": "苏芮",
+  "zh_lang": "zh-hans",
+  "en": "Su Rui",
+  "pob": "Q56283112",
+  "pob_label": "臺北市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q6753578",
+  "sl": 5,
+  "birth_raw": "1963-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "毛阿敏",
+  "zh_lang": "zh-hans",
+  "en": "Mao Amin",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q7257211",
+  "sl": 5,
+  "birth_raw": "1973-11-08T00:00:00Z",
+  "death_raw": null,
+  "zh": "朴树",
+  "zh_lang": "zh-hans",
+  "en": "Pu Shu",
+  "pob": "Q16666",
+  "pob_label": "南京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q33999",
+   "Q753110"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9361978",
+  "sl": 5,
+  "birth_raw": "1957-08-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "阎维文",
+  "zh_lang": "zh-hans",
+  "en": "Yan Weiwen",
+  "pob": "Q500061",
+  "pob_label": "平遥古城",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q4261993",
+  "sl": 5,
+  "birth_raw": "1898-05-16T00:00:00Z",
+  "death_raw": "1937-07-28T00:00:00Z",
+  "zh": "赵登禹",
+  "zh_lang": "zh-hans",
+  "en": "Zhao Dengyu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q189290"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q13604752",
+  "sl": 5,
+  "birth_raw": "1882-10-13T00:00:00Z",
+  "death_raw": "1938-11-04T00:00:00Z",
+  "zh": "蒋百里",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Baili",
+  "pob": "Q286266",
+  "pob_label": "海宁市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8070557",
+  "sl": 5,
+  "birth_raw": "1908-10-26T00:00:00Z",
+  "death_raw": "1942-02-12T00:00:00Z",
+  "zh": "赵尚志",
+  "zh_lang": "zh-hans",
+  "en": "Zhao Shangzhi",
+  "pob": "Q75336",
+  "pob_label": "朝阳市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q47064"
+  ],
+  "bprec": 11,
+  "dprec": 10
+ },
+ {
+  "qid": "Q11608586",
+  "sl": 5,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1941-01-01T00:00:00Z",
+  "zh": "罗文干",
+  "zh_lang": "zh-hans",
+  "en": "Luo Bunkan",
+  "pob": "Q16572",
+  "pob_label": "广州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q7967618",
+  "sl": 4,
+  "birth_raw": "1951-01-23T00:00:00Z",
+  "death_raw": null,
+  "zh": "王石",
+  "zh_lang": "zh-hans",
+  "en": "Wang Shi",
+  "pob": "Q38968",
+  "pob_label": "柳州市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q43845"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q10566292",
+  "sl": 4,
+  "birth_raw": "1962-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "饶毅",
+  "zh_lang": "zh-hans",
+  "en": "Rao Yi",
+  "pob": "Q363391",
+  "pob_label": "抚州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148",
+   "Q30"
+  ],
+  "cod": [],
+  "occ": [
+   "Q20739288",
+   "Q6337803",
+   "Q864503"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q11100487",
+  "sl": 4,
+  "birth_raw": "1919-07-16T00:00:00Z",
+  "death_raw": "2006-06-11T00:00:00Z",
+  "zh": "杨嘉墀",
+  "zh_lang": "zh-hans",
+  "en": "Yang Jiachi",
+  "pob": "Q42622",
+  "pob_label": "苏州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10497074",
+   "Q901"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15937478",
+  "sl": 4,
+  "birth_raw": "1916-07-16T00:00:00Z",
+  "death_raw": "2009-04-20T00:00:00Z",
+  "zh": "钱令希",
+  "zh_lang": "zh-hans",
+  "en": "Qian Lingxi",
+  "pob": "Q42651",
+  "pob_label": "无锡市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q13582652"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9048108",
+  "sl": 4,
+  "birth_raw": "1931-10-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "唐孝威",
+  "zh_lang": "zh-hans",
+  "en": "Tang Xiaowei",
+  "pob": "Q42651",
+  "pob_label": "无锡市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q14906342",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9085012",
+  "sl": 4,
+  "birth_raw": "1941-01-30T00:00:00Z",
+  "death_raw": null,
+  "zh": "赵忠贤",
+  "zh_lang": "zh-hans",
+  "en": "Zhao Zhongxian",
+  "pob": "Q1362055",
+  "pob_label": "新民市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9185875",
+  "sl": 4,
+  "birth_raw": "1920-08-08T00:00:00Z",
+  "death_raw": "2016-02-20T00:00:00Z",
+  "zh": "谢家麟",
+  "zh_lang": "zh-hans",
+  "en": "Xie Jialin",
+  "pob": "Q42956",
+  "pob_label": "哈尔滨市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q21017061",
+  "sl": 4,
+  "birth_raw": "1924-04-27T00:00:00Z",
+  "death_raw": "2019-10-03T00:00:00Z",
+  "zh": "胡亚美",
+  "zh_lang": "zh-hans",
+  "en": "Hu Yamei",
+  "pob": "Q148",
+  "pob_label": "中华人民共和国",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q15401884",
+   "Q39631"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q834496",
+  "sl": 4,
+  "birth_raw": "1914-12-06T00:00:00Z",
+  "death_raw": "2008-06-14T00:00:00Z",
+  "zh": "裘法祖",
+  "zh_lang": "zh-hans",
+  "en": "Qiu Fazu",
+  "pob": "Q4970",
+  "pob_label": "杭州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148",
+   "Q29520"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1622272",
+   "Q774306",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9303249",
+  "sl": 4,
+  "birth_raw": "1917-04-13T00:00:00Z",
+  "death_raw": "2021-03-26T00:00:00Z",
+  "zh": "沈善炯",
+  "zh_lang": "zh-hans",
+  "en": "Shen Shanjiong",
+  "pob": "Q16963",
+  "pob_label": "江苏省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148",
+   "Q865"
+  ],
+  "cod": [],
+  "occ": [
+   "Q901"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10919536",
+  "sl": 4,
+  "birth_raw": "1901-04-12T00:00:00Z",
+  "death_raw": "1985-09-24T00:00:00Z",
+  "zh": "吴文藻",
+  "zh_lang": "zh-hans",
+  "en": "Wu Wenzao",
+  "pob": "Q1015823",
+  "pob_label": "江阴市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2306091",
+   "Q4773904"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8044070",
+  "sl": 4,
+  "birth_raw": "1910-02-07T00:00:00Z",
+  "death_raw": "1985-06-19T00:00:00Z",
+  "zh": "夏鼐",
+  "zh_lang": "zh-hans",
+  "en": "Xia Nai",
+  "pob": "Q42635",
+  "pob_label": "温州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q3621491",
+   "Q4773904"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8071105",
+  "sl": 4,
+  "birth_raw": "1920-10-24T00:00:00Z",
+  "death_raw": "1992-01-01T00:00:00Z",
+  "zh": "朱德熙",
+  "zh_lang": "zh-hans",
+  "en": "Zhu Dexi",
+  "pob": "Q42622",
+  "pob_label": "苏州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q14467526"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q5925259",
+  "sl": 4,
+  "birth_raw": "1925-01-11T00:00:00Z",
+  "death_raw": "2024-10-21T00:00:00Z",
+  "zh": "聂华苓",
+  "zh_lang": "zh-hans",
+  "en": "Hualing Nieh Engle",
+  "pob": "Q11746",
+  "pob_label": "武汉市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8459792",
+  "sl": 4,
+  "birth_raw": "1901-11-09T00:00:00Z",
+  "death_raw": "1967-10-07T00:00:00Z",
+  "zh": "废名",
+  "zh_lang": "zh-hans",
+  "en": "Fei Ming",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180",
+   "Q37226"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q52156995",
+  "sl": 4,
+  "birth_raw": "1901-09-11T00:00:00Z",
+  "death_raw": "1931-06-30T00:00:00Z",
+  "zh": "蒋光慈",
+  "zh_lang": "zh-hans",
+  "en": "Guangci Jiang",
+  "pob": "Q472626",
+  "pob_label": "霍邱县",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q49757",
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q1872755",
+  "sl": 4,
+  "birth_raw": "1909-01-01T00:00:00Z",
+  "death_raw": "1993-10-23T00:00:00Z",
+  "zh": "陆俨少",
+  "zh_lang": "zh-hans",
+  "en": "Lu Yanshao",
+  "pob": "Q662101",
+  "pob_label": "嘉定區",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q3473058",
+  "sl": 4,
+  "birth_raw": "1907-10-14T00:00:00Z",
+  "death_raw": "1966-08-12T00:00:00Z",
+  "zh": "常玉",
+  "zh_lang": "zh-hans",
+  "en": "Sanyu",
+  "pob": "Q19851995",
+  "pob_label": "南充縣",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q865",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8974831",
+  "sl": 4,
+  "birth_raw": "1934-12-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "靳尚谊",
+  "zh_lang": "zh-hans",
+  "en": "Jin Shangyi",
+  "pob": "Q404429",
+  "pob_label": "焦作市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q5646645",
+  "sl": 4,
+  "birth_raw": "1936-12-26T00:00:00Z",
+  "death_raw": null,
+  "zh": "韩美林",
+  "zh_lang": "zh-hans",
+  "en": "Han Meilin",
+  "pob": "Q170247",
+  "pob_label": "济南市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q483501"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q15941995",
+  "sl": 4,
+  "birth_raw": "1907-01-01T00:00:00Z",
+  "death_raw": "1942-01-01T00:00:00Z",
+  "zh": "白玉霜",
+  "zh_lang": "zh-hans",
+  "en": "Bai Yushuang",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q639669"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q6720811",
+  "sl": 4,
+  "birth_raw": "1914-01-01T00:00:00Z",
+  "death_raw": "2003-02-11T00:00:00Z",
+  "zh": "马三立",
+  "zh_lang": "zh-hans",
+  "en": "Ma Sanli",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111976474",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8249021",
+  "sl": 4,
+  "birth_raw": "1914-08-31T00:00:00Z",
+  "death_raw": "2002-05-05T00:00:00Z",
+  "zh": "骆玉笙",
+  "zh_lang": "zh-hans",
+  "en": "Luo Yusheng",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q5364118",
+  "sl": 4,
+  "birth_raw": "1939-03-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "李双江",
+  "zh_lang": "zh-hans",
+  "en": "Li Shuangjiang",
+  "pob": "Q42956",
+  "pob_label": "哈尔滨市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8959989",
+  "sl": 4,
+  "birth_raw": "1935-03-21T00:00:00Z",
+  "death_raw": null,
+  "zh": "谷建芬",
+  "zh_lang": "zh-hans",
+  "en": "Gu Jianfen",
+  "pob": "Q122723",
+  "pob_label": "大阪府",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36834",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8976022",
+  "sl": 4,
+  "birth_raw": "1947-01-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "蒋大为",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Dawei",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220",
+   "Q24841721"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q10895922",
+  "sl": 4,
+  "birth_raw": "1917-03-10T00:00:00Z",
+  "death_raw": "1999-03-02T00:00:00Z",
+  "zh": "凌子风",
+  "zh_lang": "zh-hans",
+  "en": "Ling Zifeng",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q28389",
+   "Q3455803"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8960539",
+  "sl": 4,
+  "birth_raw": "1962-06-16T00:00:00Z",
+  "death_raw": null,
+  "zh": "高希希",
+  "zh_lang": "zh-hans",
+  "en": "Gao Xixi",
+  "pob": "Q171943",
+  "pob_label": "南昌市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2059704",
+   "Q3455803",
+   "Q578109"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8044302",
+  "sl": 4,
+  "birth_raw": "1982-02-25T00:00:00Z",
+  "death_raw": null,
+  "zh": "潘晓婷",
+  "zh_lang": "zh-hans",
+  "en": "Xiaoting Pan",
+  "pob": "Q43407",
+  "pob_label": "山东省",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q20540007"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8299063",
+  "sl": 4,
+  "birth_raw": "1907-09-09T00:00:00Z",
+  "death_raw": "1944-09-11T00:00:00Z",
+  "zh": "彭雪枫",
+  "zh_lang": "zh-hans",
+  "en": "Peng Xuefeng",
+  "pob": "Q197741",
+  "pob_label": "镇平县",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [
+   "枪杀"
+  ],
+  "occ": [
+   "Q47064"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6539294",
+  "sl": 4,
+  "birth_raw": "1910-11-02T00:00:00Z",
+  "death_raw": "1946-03-09T00:00:00Z",
+  "zh": "李兆麟",
+  "zh_lang": "zh-hans",
+  "en": "Li Zhaolin",
+  "pob": "Q75203",
+  "pob_label": "辽阳市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8315196",
+  "sl": 4,
+  "birth_raw": "1902-10-01T00:00:00Z",
+  "death_raw": "1973-02-22T00:00:00Z",
+  "zh": "曾泽生",
+  "zh_lang": "zh-hans",
+  "en": "Zeng Zesheng",
+  "pob": "Q1200609",
+  "pob_label": "永善县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q3846638",
+  "sl": 4,
+  "birth_raw": "1897-06-07T00:00:00Z",
+  "death_raw": "1975-09-11T00:00:00Z",
+  "zh": "陈六使",
+  "zh_lang": "zh-hans",
+  "en": "Tan Lark Sye",
+  "pob": "Q10917558",
+  "pob_label": "同安縣",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "心肌梗死"
+  ],
+  "occ": [
+   "Q215536"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6803832",
+  "sl": 4,
+  "birth_raw": "1904-10-03T00:00:00Z",
+  "death_raw": "1969-12-25T00:00:00Z",
+  "zh": "张恩溥",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Enpu",
+  "pob": "Q915410",
+  "pob_label": "龙虎山",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q865",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10898107",
+  "sl": 3,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1956-10-01T00:00:00Z",
+  "zh": "刘鸿生",
+  "zh_lang": "zh-hans",
+  "en": "Liu Hongsheng",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10910014",
+  "sl": 3,
+  "birth_raw": "1893-04-14T00:00:00Z",
+  "death_raw": "1952-02-08T00:00:00Z",
+  "zh": "盧作孚",
+  "zh_lang": "zh-hans",
+  "en": "Lu Zuofu",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q115792986",
+   "Q131524",
+   "Q1930187",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11597116",
+  "sl": 3,
+  "birth_raw": "1876-01-01T00:00:00Z",
+  "death_raw": "1943-09-19T00:00:00Z",
+  "zh": "穆藕初",
+  "zh_lang": "zh-hans",
+  "en": "Mu Xiangyue",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q131524",
+   "Q43845"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q197194",
+  "sl": 3,
+  "birth_raw": "1877-03-11T00:00:00Z",
+  "death_raw": "1951-09-06T00:00:00Z",
+  "zh": "章鸿钊",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Hongzhao",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q29520"
+  ],
+  "cod": [
+   "肝癌"
+  ],
+  "occ": [
+   "Q520549"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11043400",
+  "sl": 3,
+  "birth_raw": "1917-12-05T00:00:00Z",
+  "death_raw": "2012-12-15T00:00:00Z",
+  "zh": "屠守锷",
+  "zh_lang": "zh-hans",
+  "en": "Tu Shou'e",
+  "pob": "Q42664",
+  "pob_label": "湖州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10497074",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11136720",
+  "sl": 3,
+  "birth_raw": "1905-12-20T00:00:00Z",
+  "death_raw": "1998-12-28T00:00:00Z",
+  "zh": "汪德昭",
+  "zh_lang": "zh-hans",
+  "en": "Ouang Te Tchao",
+  "pob": "Q1197659",
+  "pob_label": "灌云县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q169470",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11178154",
+  "sl": 3,
+  "birth_raw": "1916-12-18T00:00:00Z",
+  "death_raw": "2011-11-23T00:00:00Z",
+  "zh": "黄纬禄",
+  "zh_lang": "zh-hans",
+  "en": "Huang Weilu",
+  "pob": "Q359990",
+  "pob_label": "芜湖市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10497074",
+   "Q1326886"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q7293701",
+  "sl": 3,
+  "birth_raw": "1891-12-01T00:00:00Z",
+  "death_raw": "1968-10-16T00:00:00Z",
+  "zh": "饶毓泰",
+  "zh_lang": "zh-hans",
+  "en": "Rao Yutai",
+  "pob": "Q57052",
+  "pob_label": "江西省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "吊死"
+  ],
+  "occ": [
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q7967783",
+  "sl": 3,
+  "birth_raw": "1911-06-07T00:00:00Z",
+  "death_raw": "1983-01-30T00:00:00Z",
+  "zh": "王竹溪",
+  "zh_lang": "zh-hans",
+  "en": "Wang Zhuxi",
+  "pob": "Q46862",
+  "pob_label": "湖北省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q169470",
+   "Q333634"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8053577",
+  "sl": 3,
+  "birth_raw": "1967-05-05T00:00:00Z",
+  "death_raw": null,
+  "zh": "施一公",
+  "zh_lang": "zh-hans",
+  "en": "Yigong Shi",
+  "pob": "Q198240",
+  "pob_label": "驻马店市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q14906342",
+   "Q1622272",
+   "Q2919046",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q4837046",
+  "sl": 3,
+  "birth_raw": "1938-10-27T00:00:00Z",
+  "death_raw": null,
+  "zh": "巴德年",
+  "zh_lang": "zh-hans",
+  "en": "Ba Denian",
+  "pob": "Q92297",
+  "pob_label": "四平市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q12119633",
+   "Q81096",
+   "Q864503"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q11136327",
+  "sl": 3,
+  "birth_raw": "1897-07-23T00:00:00Z",
+  "death_raw": "1958-09-30T00:00:00Z",
+  "zh": "汤飞凡",
+  "zh_lang": "zh-hans",
+  "en": "Tang Fei-fan",
+  "pob": "Q604609",
+  "pob_label": "醴陵市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q864503"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8947859",
+  "sl": 3,
+  "birth_raw": "1916-11-06T00:00:00Z",
+  "death_raw": "2019-01-10T00:00:00Z",
+  "zh": "邓铁涛",
+  "zh_lang": "zh-hans",
+  "en": "Deng Tietao",
+  "pob": "Q59132",
+  "pob_label": "江门市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q39631"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11106833",
+  "sl": 3,
+  "birth_raw": "1910-03-27T00:00:00Z",
+  "death_raw": "2000-11-27T00:00:00Z",
+  "zh": "林耀华",
+  "zh_lang": "zh-hans",
+  "en": "Lin Yaohua",
+  "pob": "Q1168209",
+  "pob_label": "古田县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2306091"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q5090947",
+  "sl": 3,
+  "birth_raw": "1903-09-01T00:00:00Z",
+  "death_raw": "1967-02-16T00:00:00Z",
+  "zh": "陈序经",
+  "zh_lang": "zh-hans",
+  "en": "Chen Xujing",
+  "pob": "Q997767",
+  "pob_label": "文昌市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1238570",
+   "Q201788",
+   "Q2306091",
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6201870",
+  "sl": 3,
+  "birth_raw": "1912-08-14T00:00:00Z",
+  "death_raw": "2000-08-05T00:00:00Z",
+  "zh": "金克木",
+  "zh_lang": "zh-hans",
+  "en": "Jin Kemu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q18524037",
+   "Q333634",
+   "Q36180",
+   "Q49757"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10931830",
+  "sl": 3,
+  "birth_raw": "1886-06-15T00:00:00Z",
+  "death_raw": "1946-04-23T00:00:00Z",
+  "zh": "夏丏尊",
+  "zh_lang": "zh-hans",
+  "en": "Xia Mianzun",
+  "pob": "Q42666",
+  "pob_label": "紹興市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q17167049",
+   "Q333634",
+   "Q36180"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q19850202",
+  "sl": 3,
+  "birth_raw": "1917-01-01T00:00:00Z",
+  "death_raw": "1994-06-01T00:00:00Z",
+  "zh": "骆宾基",
+  "zh_lang": "zh-hans",
+  "en": "Luo Binji",
+  "pob": "Q128674",
+  "pob_label": "珲春市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q8462225",
+  "sl": 3,
+  "birth_raw": "1908-04-05T00:00:00Z",
+  "death_raw": "1994-01-11T00:00:00Z",
+  "zh": "吴组缃",
+  "zh_lang": "zh-hans",
+  "en": "Zuxiang Wu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q6625963"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10565046",
+  "sl": 3,
+  "birth_raw": "1896-09-14T00:00:00Z",
+  "death_raw": "1962-01-15T00:00:00Z",
+  "zh": "陈之佛",
+  "zh_lang": "zh-hans",
+  "en": "Chen Zhifo",
+  "pob": "Q706161",
+  "pob_label": "慈溪市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "脑内出血",
+   "腦出血"
+  ],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q3267624",
+  "sl": 3,
+  "birth_raw": "1948-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "罗中立",
+  "zh_lang": "zh-hans",
+  "en": "Luo Zhongli",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q4502004",
+  "sl": 3,
+  "birth_raw": "1925-03-31T00:00:00Z",
+  "death_raw": "1997-04-23T00:00:00Z",
+  "zh": "黄胄",
+  "zh_lang": "zh-hans",
+  "en": "Huang Zhou",
+  "pob": "Q1331611",
+  "pob_label": "蠡县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q483501"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q6776229",
+  "sl": 3,
+  "birth_raw": "1898-11-20T00:00:00Z",
+  "death_raw": "1989-12-06T00:00:00Z",
+  "zh": "林散之",
+  "zh_lang": "zh-hans",
+  "en": "Sanzhi Lin",
+  "pob": "Q16666",
+  "pob_label": "南京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q3303330"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10871551",
+  "sl": 3,
+  "birth_raw": "1930-04-13T00:00:00Z",
+  "death_raw": "1968-04-08T00:00:00Z",
+  "zh": "严凤英",
+  "zh_lang": "zh-hans",
+  "en": "Yan Fengying",
+  "pob": "Q1197854",
+  "pob_label": "桐城市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10875144",
+  "sl": 3,
+  "birth_raw": "1917-11-29T00:00:00Z",
+  "death_raw": "1993-02-04T00:00:00Z",
+  "zh": "侯宝林",
+  "zh_lang": "zh-hans",
+  "en": "Hou Baolin",
+  "pob": "Q11736",
+  "pob_label": "天津市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q111976474",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11068176",
+  "sl": 3,
+  "birth_raw": "1920-10-14T00:00:00Z",
+  "death_raw": "1997-05-27T00:00:00Z",
+  "zh": "张君秋",
+  "zh_lang": "zh-hans",
+  "en": "Junqiu Zhang",
+  "pob": "Q16963",
+  "pob_label": "江苏省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11096230",
+  "sl": 3,
+  "birth_raw": "1919-11-04T00:00:00Z",
+  "death_raw": "1975-09-21T00:00:00Z",
+  "zh": "李少春",
+  "zh_lang": "zh-hans",
+  "en": "Li Shaochun",
+  "pob": "Q812672",
+  "pob_label": "霸州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q15925687",
+  "sl": 3,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1971-01-15T00:00:00Z",
+  "zh": "盖叫天",
+  "zh_lang": "zh-hans",
+  "en": "Jiaotian Gai",
+  "pob": "Q21208",
+  "pob_label": "河北省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15934074",
+  "sl": 3,
+  "birth_raw": "1916-01-01T00:00:00Z",
+  "death_raw": "1997-01-01T00:00:00Z",
+  "zh": "雷振邦",
+  "zh_lang": "zh-hans",
+  "en": "Lei Zhenbang",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q24205946",
+  "sl": 3,
+  "birth_raw": "1901-02-28T00:00:00Z",
+  "death_raw": "1966-12-16T00:00:00Z",
+  "zh": "马连良",
+  "zh_lang": "zh-hans",
+  "en": "Ma Lianliang",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q118464513",
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q54932913",
+  "sl": 3,
+  "birth_raw": "1927-07-24T00:00:00Z",
+  "death_raw": "2022-03-14T00:00:00Z",
+  "zh": "吴祖强",
+  "zh_lang": "zh-hans",
+  "en": "Zuqiang Wu",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8950455",
+  "sl": 3,
+  "birth_raw": "1932-01-01T00:00:00Z",
+  "death_raw": "2021-04-17T00:00:00Z",
+  "zh": "杜近芳",
+  "zh_lang": "zh-hans",
+  "en": "Du Jinfang",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8966626",
+  "sl": 3,
+  "birth_raw": "1968-03-20T00:00:00Z",
+  "death_raw": null,
+  "zh": "韩再芬",
+  "zh_lang": "zh-hans",
+  "en": "Han Zaifen",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9186289",
+  "sl": 3,
+  "birth_raw": "1961-12-15T00:00:00Z",
+  "death_raw": null,
+  "zh": "于魁智",
+  "zh_lang": "zh-hans",
+  "en": "Yu Kuizhi",
+  "pob": "Q11720",
+  "pob_label": "沈阳市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9200761",
+  "sl": 3,
+  "birth_raw": "1962-01-10T00:00:00Z",
+  "death_raw": null,
+  "zh": "茅善玉",
+  "zh_lang": "zh-hans",
+  "en": "Mao Shanyu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8981661",
+  "sl": 3,
+  "birth_raw": "1968-10-25T00:00:00Z",
+  "death_raw": null,
+  "zh": "廖昌永",
+  "zh_lang": "zh-hans",
+  "en": "Liao Changyong",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2865819"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9004181",
+  "sl": 3,
+  "birth_raw": "1969-04-22T00:00:00Z",
+  "death_raw": null,
+  "zh": "满文军",
+  "zh_lang": "zh-hans",
+  "en": "Man Wenjun",
+  "pob": "Q13665203",
+  "pob_label": "金海湖镇",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9080922",
+  "sl": 3,
+  "birth_raw": "1971-05-11T00:00:00Z",
+  "death_raw": null,
+  "zh": "杨钰莹",
+  "zh_lang": "zh-hans",
+  "en": "Yang Yuying",
+  "pob": "Q171943",
+  "pob_label": "南昌市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9212902",
+  "sl": 3,
+  "birth_raw": "1956-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "杨亚洲",
+  "zh_lang": "zh-hans",
+  "en": "Yang Yazhou",
+  "pob": "Q42956",
+  "pob_label": "哈尔滨市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2526255",
+   "Q33999",
+   "Q3455803"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q8298778",
+  "sl": 3,
+  "birth_raw": "1911-04-04T00:00:00Z",
+  "death_raw": "1998-06-21T00:00:00Z",
+  "zh": "曾志",
+  "zh_lang": "zh-hans",
+  "en": "Zeng Zhi",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q13406319",
+  "sl": 2,
+  "birth_raw": "1875-08-04T00:00:00Z",
+  "death_raw": "1952-07-29T00:00:00Z",
+  "zh": "荣德生",
+  "zh_lang": "zh-hans",
+  "en": "Rong Desheng",
+  "pob": "Q16963",
+  "pob_label": "江苏省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q43845"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15939733",
+  "sl": 2,
+  "birth_raw": "1873-09-23T00:00:00Z",
+  "death_raw": "1938-02-10T00:00:00Z",
+  "zh": "荣宗敬",
+  "zh_lang": "zh-hans",
+  "en": "Rong Zongjing",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q43845"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8462828",
+  "sl": 2,
+  "birth_raw": "1939-11-10T00:00:00Z",
+  "death_raw": "2023-10-22T00:00:00Z",
+  "zh": "杨乐",
+  "zh_lang": "zh-hans",
+  "en": "Yang Le",
+  "pob": "Q57947",
+  "pob_label": "南通市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q170790"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11073531",
+  "sl": 2,
+  "birth_raw": "1878-01-01T00:00:00Z",
+  "death_raw": "1935-01-01T00:00:00Z",
+  "zh": "恽铁樵",
+  "zh_lang": "zh-hans",
+  "en": "Yun Tieqiao",
+  "pob": "Q1197421",
+  "pob_label": "武进区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1642960",
+   "Q333634",
+   "Q36180",
+   "Q39631"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q11135910",
+  "sl": 2,
+  "birth_raw": "1903-11-12T00:00:00Z",
+  "death_raw": "2001-09-06T00:00:00Z",
+  "zh": "汤佩松",
+  "zh_lang": "zh-hans",
+  "en": "Tang Peisong",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2374149"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q60992948",
+  "sl": 2,
+  "birth_raw": "1920-09-25T00:00:00Z",
+  "death_raw": "2022-12-24T00:00:00Z",
+  "zh": "张金哲",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Jinzhe",
+  "pob": "Q284031",
+  "pob_label": "宁河区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1919436"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q7495905",
+  "sl": 2,
+  "birth_raw": "1881-03-28T00:00:00Z",
+  "death_raw": "1969-08-22T00:00:00Z",
+  "zh": "施今墨",
+  "zh_lang": "zh-hans",
+  "en": "Shi Jinmo",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q39631"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9085556",
+  "sl": 2,
+  "birth_raw": "1932-11-08T00:00:00Z",
+  "death_raw": "2025-03-21T00:00:00Z",
+  "zh": "张亭栋",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Tingdong",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q39631",
+   "Q593644"
+  ],
+  "bprec": 11,
+  "dprec": 10
+ },
+ {
+  "qid": "Q11091248",
+  "sl": 2,
+  "birth_raw": "1866-01-01T00:00:00Z",
+  "death_raw": "1938-01-01T00:00:00Z",
+  "zh": "曹颖甫",
+  "zh_lang": "zh-hans",
+  "en": "Yingfu Cao",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q39631"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10948239",
+  "sl": 2,
+  "birth_raw": "1897-12-15T00:00:00Z",
+  "death_raw": "1986-12-20T00:00:00Z",
+  "zh": "宗白华",
+  "zh_lang": "zh-hans",
+  "en": "Baihua Zong",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q4964182"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15902371",
+  "sl": 2,
+  "birth_raw": "1933-01-17T00:00:00Z",
+  "death_raw": "2019-12-01T00:00:00Z",
+  "zh": "刘纲纪",
+  "zh_lang": "zh-hans",
+  "en": "Liu Gangji",
+  "pob": "Q1200359",
+  "pob_label": "普定县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q4964182"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q16907200",
+  "sl": 2,
+  "birth_raw": "1902-09-20T00:00:00Z",
+  "death_raw": "1992-09-23T00:00:00Z",
+  "zh": "贺麟",
+  "zh_lang": "zh-hans",
+  "en": "Lin He",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q135527453",
+   "Q333634",
+   "Q4964182"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8313711",
+  "sl": 2,
+  "birth_raw": "1893-11-15T00:00:00Z",
+  "death_raw": "1969-07-29T00:00:00Z",
+  "zh": "范文澜",
+  "zh_lang": "zh-hans",
+  "en": "Fan Wenlan",
+  "pob": "Q42666",
+  "pob_label": "绍兴市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1371378",
+   "Q1622272",
+   "Q201788",
+   "Q3621491",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11125637",
+  "sl": 2,
+  "birth_raw": "1909-06-11T00:00:00Z",
+  "death_raw": "1931-02-07T00:00:00Z",
+  "zh": "殷夫",
+  "zh_lang": "zh-hans",
+  "en": "Fu Yin",
+  "pob": "Q1334124",
+  "pob_label": "象山县",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q49757"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10944627",
+  "sl": 2,
+  "birth_raw": "1894-01-01T00:00:00Z",
+  "death_raw": "1966-01-02T00:00:00Z",
+  "zh": "孙伏园",
+  "zh_lang": "zh-hans",
+  "en": "Fuyuan Sun",
+  "pob": "Q16967",
+  "pob_label": "浙江省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1650915",
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q16011575",
+  "sl": 2,
+  "birth_raw": "1900-01-01T00:00:00Z",
+  "death_raw": "1986-01-01T00:00:00Z",
+  "zh": "关良",
+  "zh_lang": "zh-hans",
+  "en": "Guan Liang",
+  "pob": "Q948245",
+  "pob_label": "番禺区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q52157058",
+  "sl": 2,
+  "birth_raw": "1903-01-01T00:00:00Z",
+  "death_raw": "1982-11-24T00:00:00Z",
+  "zh": "王雪涛",
+  "zh_lang": "zh-hans",
+  "en": "Wang Hsueh-tao",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181",
+   "Q483501"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10942459",
+  "sl": 2,
+  "birth_raw": "1910-01-01T00:00:00Z",
+  "death_raw": "1977-12-10T00:00:00Z",
+  "zh": "奚啸伯",
+  "zh_lang": "zh-hans",
+  "en": "Xi Xiaobo",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q118464513",
+   "Q177220"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15937979",
+  "sl": 2,
+  "birth_raw": "1934-11-08T00:00:00Z",
+  "death_raw": "1997-12-05T00:00:00Z",
+  "zh": "王酩",
+  "zh_lang": "zh-hans",
+  "en": "Wang Ming",
+  "pob": "Q8686",
+  "pob_label": "上海市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148"
+  ],
+  "cod": [
+   "中風",
+   "中风"
+  ],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q16260065",
+  "sl": 2,
+  "birth_raw": "1906-10-15T00:00:00Z",
+  "death_raw": "1977-03-22T00:00:00Z",
+  "zh": "谭富英",
+  "zh_lang": "zh-hans",
+  "en": "Tan Fuying",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q118464513",
+   "Q177220",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9070445",
+  "sl": 2,
+  "birth_raw": "1954-02-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "徐沛东",
+  "zh_lang": "zh-hans",
+  "en": "Xu Peidong",
+  "pob": "Q74881",
+  "pob_label": "大連市",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q36834"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q10880624",
+  "sl": 2,
+  "birth_raw": "1927-07-09T00:00:00Z",
+  "death_raw": "2013-01-20T00:00:00Z",
+  "zh": "于是之",
+  "zh_lang": "zh-hans",
+  "en": "Yu Shizhi",
+  "pob": "Q58422",
+  "pob_label": "唐山市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15934975",
+  "sl": 2,
+  "birth_raw": "1909-07-31T00:00:00Z",
+  "death_raw": "1997-03-25T00:00:00Z",
+  "zh": "赵子岳",
+  "zh_lang": "zh-hans",
+  "en": "Zhao Ziyue",
+  "pob": "Q1173592",
+  "pob_label": "古县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q16907858",
+  "sl": 2,
+  "birth_raw": "1956-05-18T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈国星",
+  "zh_lang": "zh-hans",
+  "en": "Chen Guoxing",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2059704",
+   "Q2526255",
+   "Q28389",
+   "Q3282637",
+   "Q47541952"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q137673644",
+  "sl": 2,
+  "birth_raw": "1967-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "杨杰",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": "Q34800",
+  "pob_label": "新疆维吾尔自治区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2259532",
+   "Q2632248",
+   "Q82955"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q8248814",
+  "sl": 2,
+  "birth_raw": "1897-01-03T00:00:00Z",
+  "death_raw": "1998-04-13T00:00:00Z",
+  "zh": "帅孟奇",
+  "zh_lang": "zh-hans",
+  "en": "Shuai Mengqi",
+  "pob": "Q1338649",
+  "pob_label": "汉寿县",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15926504",
+  "sl": 2,
+  "birth_raw": "1902-07-24T00:00:00Z",
+  "death_raw": "1949-01-31T00:00:00Z",
+  "zh": "萨本栋",
+  "zh_lang": "zh-hans",
+  "en": "Adam Pen-Tung Sah",
+  "pob": "Q15903885",
+  "pob_label": "福州府",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q1650915",
+   "Q169470"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15935131",
+  "sl": 2,
+  "birth_raw": "1917-10-25T00:00:00Z",
+  "death_raw": "2008-10-29T00:00:00Z",
+  "zh": "陈莲笙",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q1165430"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15548113",
+  "sl": 1,
+  "birth_raw": "1883-10-24T00:00:00Z",
+  "death_raw": "1945-10-04T00:00:00Z",
+  "zh": "范旭东",
+  "zh_lang": "zh-hans",
+  "en": "Fan Xudong",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15926274",
+  "sl": 1,
+  "birth_raw": "1870-01-01T00:00:00Z",
+  "death_raw": "1923-01-01T00:00:00Z",
+  "zh": "简照南",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q43845"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q16904525",
+  "sl": 1,
+  "birth_raw": "1908-01-01T00:00:00Z",
+  "death_raw": "1968-04-27T00:00:00Z",
+  "zh": "乐松生",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q20266614",
+  "sl": 1,
+  "birth_raw": "1934-01-01T00:00:00Z",
+  "death_raw": "2015-06-06T00:00:00Z",
+  "zh": "步鑫生",
+  "zh_lang": "zh-hans",
+  "en": "Bu Xinsheng",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q131524"
+  ],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q65047754",
+  "sl": 1,
+  "birth_raw": "1887-01-01T00:00:00Z",
+  "death_raw": "1952-04-21T00:00:00Z",
+  "zh": "冼冠生",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q43845"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q110106299",
+  "sl": 1,
+  "birth_raw": "1938-01-01T00:00:00Z",
+  "death_raw": "2014-01-01T00:00:00Z",
+  "zh": "马胜利",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q24837559",
+  "sl": 1,
+  "birth_raw": "1874-01-01T00:00:00Z",
+  "death_raw": "1956-01-01T00:00:00Z",
+  "zh": "郭乐",
+  "zh_lang": "zh-hans",
+  "en": "Kwok Lok",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q43845"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q11066984",
+  "sl": 1,
+  "birth_raw": "1937-01-22T00:00:00Z",
+  "death_raw": "1987-01-26T00:00:00Z",
+  "zh": "张广厚",
+  "zh_lang": "zh-hans",
+  "en": "Guan-hou Zhang",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "肝硬化"
+  ],
+  "occ": [
+   "Q170790"
+  ],
+  "bprec": 11,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10864361",
+  "sl": 1,
+  "birth_raw": "1866-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "丁甘仁",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q15935655",
+  "sl": 1,
+  "birth_raw": "1930-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "郭应禄",
+  "zh_lang": "zh-hans",
+  "en": "Guo Yinglu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q16259865",
+  "sl": 1,
+  "birth_raw": null,
+  "death_raw": null,
+  "zh": "赵炳南",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q47064"
+  ],
+  "bprec": null,
+  "dprec": null
+ },
+ {
+  "qid": "Q16906469",
+  "sl": 1,
+  "birth_raw": "1903-01-01T00:00:00Z",
+  "death_raw": "1959-01-01T00:00:00Z",
+  "zh": "章次公",
+  "zh_lang": "zh-hans",
+  "en": "Cigong Zhang",
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q18914055",
+  "sl": 1,
+  "birth_raw": "1907-02-10T00:00:00Z",
+  "death_raw": "1993-06-16T00:00:00Z",
+  "zh": "沈其震",
+  "zh_lang": "zh-hans",
+  "en": "Qizhen Shen",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q30944658",
+  "sl": 1,
+  "birth_raw": "1925-09-24T00:00:00Z",
+  "death_raw": null,
+  "zh": "钟世镇",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": "Q15175",
+  "pob_label": "广东省",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q8289059",
+  "sl": 1,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1975-04-29T00:00:00Z",
+  "zh": "蒲辅周",
+  "zh_lang": "zh-hans",
+  "en": "Fuzhou Pu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q9328413",
+  "sl": 1,
+  "birth_raw": "1955-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "肖传国",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q60992924",
+  "sl": 1,
+  "birth_raw": "1951-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "陈香美",
+  "zh_lang": "zh-hans",
+  "en": "Chen Xiangmei",
+  "pob": "Q31845716",
+  "pob_label": "蓬莱市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q97199051",
+  "sl": 1,
+  "birth_raw": "1929-10-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "柴嵩岩",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q2640827"
+  ],
+  "bprec": 10,
+  "dprec": null
+ },
+ {
+  "qid": "Q97300665",
+  "sl": 1,
+  "birth_raw": "1917-08-01T00:00:00Z",
+  "death_raw": "2015-12-13T00:00:00Z",
+  "zh": "朱良春",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q97300708",
+  "sl": 1,
+  "birth_raw": "1920-12-01T00:00:00Z",
+  "death_raw": "2023-01-20T00:00:00Z",
+  "zh": "路志正",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q97300719",
+  "sl": 1,
+  "birth_raw": "1920-01-01T00:00:00Z",
+  "death_raw": "2017-04-17T00:00:00Z",
+  "zh": "颜德馨",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11100532",
+  "sl": 1,
+  "birth_raw": "1901-10-08T00:00:00Z",
+  "death_raw": "1998-07-26T00:00:00Z",
+  "zh": "杨堃",
+  "zh_lang": "zh-hans",
+  "en": "Yang Kun",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q1371378",
+   "Q1622272",
+   "Q2306091",
+   "Q4773904"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q109178951",
+  "sl": 1,
+  "birth_raw": null,
+  "death_raw": "1979-01-01T00:00:00Z",
+  "zh": "汪奠基",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": null,
+  "dprec": 9
+ },
+ {
+  "qid": "Q109178988",
+  "sl": 1,
+  "birth_raw": "1898-01-01T00:00:00Z",
+  "death_raw": "1990-01-01T00:00:00Z",
+  "zh": "吴泽霖",
+  "zh_lang": "zh-hans",
+  "en": "Wu Zelin",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q110106204",
+  "sl": 1,
+  "birth_raw": "1916-01-01T00:00:00Z",
+  "death_raw": "2003-01-01T00:00:00Z",
+  "zh": "王玖兴",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q110109406",
+  "sl": 1,
+  "birth_raw": null,
+  "death_raw": null,
+  "zh": "叶朗",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": null,
+  "dprec": null
+ },
+ {
+  "qid": "Q17028786",
+  "sl": 1,
+  "birth_raw": "1909-01-01T00:00:00Z",
+  "death_raw": "1989-01-01T00:00:00Z",
+  "zh": "沈有鼎",
+  "zh_lang": "zh-hans",
+  "en": "Youding Shen",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q14565331"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q28358414",
+  "sl": 1,
+  "birth_raw": "1909-10-21T00:00:00Z",
+  "death_raw": "1992-02-27T00:00:00Z",
+  "zh": "洪谦",
+  "zh_lang": "zh-hans",
+  "en": "Hong Qian",
+  "pob": "Q1197997",
+  "pob_label": "歙县",
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q4964182"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q97346978",
+  "sl": 1,
+  "birth_raw": "1923-01-23T00:00:00Z",
+  "death_raw": "1999-06-26T00:00:00Z",
+  "zh": "蒋孔阳",
+  "zh_lang": "zh-hans",
+  "en": "Jiang Kongyang",
+  "pob": "Q11725",
+  "pob_label": "重庆市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q17167049"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q8289241",
+  "sl": 1,
+  "birth_raw": "1904-01-01T00:00:00Z",
+  "death_raw": "1992-12-14T00:00:00Z",
+  "zh": "沙汀",
+  "zh_lang": "zh-hans",
+  "en": "Shā tīng",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36180"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q10880703",
+  "sl": 1,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1959-07-03T00:00:00Z",
+  "zh": "于非闇",
+  "zh_lang": "zh-hans",
+  "en": "YU Fei-An",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q865",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1028181"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10887827",
+  "sl": 1,
+  "birth_raw": "1902-07-15T00:00:00Z",
+  "death_raw": "1993-07-17T00:00:00Z",
+  "zh": "俞振飞",
+  "zh_lang": "zh-hans",
+  "en": "Zhenfei Yu",
+  "pob": "Q42622",
+  "pob_label": "苏州市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111973149",
+   "Q118464513",
+   "Q483501"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q10916423",
+  "sl": 1,
+  "birth_raw": "1914-12-09T00:00:00Z",
+  "death_raw": "1978-06-15T00:00:00Z",
+  "zh": "叶盛兰",
+  "zh_lang": "zh-hans",
+  "en": "Shenglan Ye",
+  "pob": "Q956",
+  "pob_label": "北京市",
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q15933641",
+  "sl": 1,
+  "birth_raw": "1915-08-25T00:00:00Z",
+  "death_raw": "1971-10-05T00:00:00Z",
+  "zh": "裘盛戎",
+  "zh_lang": "zh-hans",
+  "en": "Shengrong Qiu",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q16260695",
+  "sl": 1,
+  "birth_raw": "1916-02-11T00:00:00Z",
+  "death_raw": "2002-12-11T00:00:00Z",
+  "zh": "袁世海",
+  "zh_lang": "zh-hans",
+  "en": "Shihai Yuan",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220",
+   "Q335101",
+   "Q82955"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q22774144",
+  "sl": 1,
+  "birth_raw": "1878-01-01T00:00:00Z",
+  "death_raw": "1938-02-16T00:00:00Z",
+  "zh": "杨小楼",
+  "zh_lang": "zh-hans",
+  "en": "Yang Xiaolou",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q109178286",
+  "sl": 1,
+  "birth_raw": "1869-01-01T00:00:00Z",
+  "death_raw": "1942-01-01T00:00:00Z",
+  "zh": "刘宝全",
+  "zh_lang": "zh-hans",
+  "en": "Liu Baoquan",
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q9068881",
+  "sl": 1,
+  "birth_raw": "1965-02-25T00:00:00Z",
+  "death_raw": null,
+  "zh": "小香玉",
+  "zh_lang": "zh-hans",
+  "en": "Xiaoxiangyu",
+  "pob": "Q30340",
+  "pob_label": "郑州市",
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q10800557",
+   "Q118464513"
+  ],
+  "bprec": 11,
+  "dprec": null
+ },
+ {
+  "qid": "Q9341249",
+  "sl": 1,
+  "birth_raw": "1947-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "裴艳玲",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111973149",
+   "Q111975768",
+   "Q33999"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q65031883",
+  "sl": 1,
+  "birth_raw": "1925-01-01T00:00:00Z",
+  "death_raw": "2001-01-01T00:00:00Z",
+  "zh": "王吟秋",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": "Q42622",
+  "pob_label": "苏州市",
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q177220"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q8288872",
+  "sl": 1,
+  "birth_raw": "1933-05-01T00:00:00Z",
+  "death_raw": "2016-05-08T00:00:00Z",
+  "zh": "李世济",
+  "zh_lang": "zh-hans",
+  "en": "Li Shiji",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581072",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q111975768",
+   "Q33999"
+  ],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q97350883",
+  "sl": 1,
+  "birth_raw": "1920-10-01T00:00:00Z",
+  "death_raw": "2013-04-24T00:00:00Z",
+  "zh": "陈明",
+  "zh_lang": "zh-hans",
+  "en": "Chen Ming",
+  "pob": "Q1337497",
+  "pob_label": "沙市区",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q82955"
+  ],
+  "bprec": 10,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11067216",
+  "sl": 1,
+  "birth_raw": "1908-01-01T00:00:00Z",
+  "death_raw": null,
+  "zh": "张曙",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [
+   "Q639669"
+  ],
+  "bprec": 9,
+  "dprec": null
+ },
+ {
+  "qid": "Q11107026",
+  "sl": 1,
+  "birth_raw": "1931-06-12T00:00:00Z",
+  "death_raw": "2009-09-07T00:00:00Z",
+  "zh": "林连昆",
+  "zh_lang": "zh-hans",
+  "en": "Liankun Lin",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q33999"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11178851",
+  "sl": 1,
+  "birth_raw": "1907-12-30T00:00:00Z",
+  "death_raw": "1993-01-15T00:00:00Z",
+  "zh": "黎锦光",
+  "zh_lang": "zh-hans",
+  "en": "Li Jinguang",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q13426199",
+   "Q148",
+   "Q8733"
+  ],
+  "cod": [],
+  "occ": [
+   "Q36834",
+   "Q639669",
+   "Q822146"
+  ],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q105718065",
+  "sl": 1,
+  "birth_raw": null,
+  "death_raw": null,
+  "zh": "王冀邢",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": null,
+  "dprec": null
+ },
+ {
+  "qid": "Q8297007",
+  "sl": 1,
+  "birth_raw": "1898-01-24T00:00:00Z",
+  "death_raw": "1931-09-15T00:00:00Z",
+  "zh": "黄公略",
+  "zh_lang": "zh-hans",
+  "en": "Huang Gonglue",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q11088294",
+  "sl": 1,
+  "birth_raw": "1896-01-01T00:00:00Z",
+  "death_raw": "1976-01-01T00:00:00Z",
+  "zh": "易心莹",
+  "zh_lang": "zh-hans",
+  "en": "Xinying Yi",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q15904207",
+  "sl": 1,
+  "birth_raw": "1880-01-01T00:00:00Z",
+  "death_raw": "1969-05-25T00:00:00Z",
+  "zh": "陈撄宁",
+  "zh_lang": "zh-hans",
+  "en": "Chen Yingning",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [
+   "肺癌"
+  ],
+  "occ": [
+   "Q1165430"
+  ],
+  "bprec": 9,
+  "dprec": 11
+ },
+ {
+  "qid": "Q16906159",
+  "sl": 1,
+  "birth_raw": "1915-06-30T00:00:00Z",
+  "death_raw": "1997-12-25T00:00:00Z",
+  "zh": "王神荫",
+  "zh_lang": "zh-hans",
+  "en": "Wang Shenyin",
+  "pob": null,
+  "pob_label": null,
+  "gender": null,
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": 11,
+  "dprec": 11
+ },
+ {
+  "qid": "Q38958020",
+  "sl": 1,
+  "birth_raw": "1888-01-01T00:00:00Z",
+  "death_raw": "1958-01-01T00:00:00Z",
+  "zh": "岳崇岱",
+  "zh_lang": "zh-hans",
+  "en": null,
+  "pob": "Q24841356",
+  "pob_label": "寿光县",
+  "gender": "Q6581097",
+  "countries": [
+   "Q148"
+  ],
+  "cod": [],
+  "occ": [
+   "Q1165430"
+  ],
+  "bprec": 9,
+  "dprec": 9
+ },
+ {
+  "qid": "Q45647355",
+  "sl": 0,
+  "birth_raw": null,
+  "death_raw": null,
+  "zh": "陈存仁",
+  "zh_lang": "zh-hans",
+  "en": "Chen Cunren",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [
+   "Q9903"
+  ],
+  "cod": [],
+  "occ": [],
+  "bprec": null,
+  "dprec": null
+ },
+ {
+  "qid": "Q65881802",
+  "sl": 0,
+  "birth_raw": null,
+  "death_raw": null,
+  "zh": "张锡纯",
+  "zh_lang": "zh-hans",
+  "en": "Zhang Xichun",
+  "pob": null,
+  "pob_label": null,
+  "gender": "Q6581097",
+  "countries": [],
+  "cod": [],
+  "occ": [],
+  "bprec": null,
+  "dprec": null
+ }
+]
